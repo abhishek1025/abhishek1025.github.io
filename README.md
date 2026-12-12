@@ -5,7 +5,7 @@ I'm a software developer seeking internship opportunities in Melbourne. I build 
 ## Selected work
 
 - **[Draw Together](https://draw-together-1q74.onrender.com/)** is a collaborative whiteboard. Describe a flowchart, edit the resulting shapes, and invite someone to draw with you in real time.
-- **Camp Inspection Form** helps field teams capture photo evidence and recover interrupted submissions. A submission key lets the app find an inspection that was already saved when the connection dropped.
+- **Camp Inspection Management System** helps field teams capture photo evidence and recover interrupted submissions. A submission key lets the app find an inspection that was already saved when the connection dropped.
 - **[Developers Hub](https://developer-hub.vercel.app/)** is a community for Nepali developers to ask questions, find peers, and explore opportunities.
 
 ## RMIT coursework
@@ -27,7 +27,7 @@ Open `dist/index.html` directly in a browser. No installation or development ser
 - `dist/app.js`: project notes, dialog interactions, email copying, and active navigation.
 - `dist/assets/`: project screenshots, city photograph, and vendored Lucide icons.
 
-The private Developers Hub repository is described without exposing its source. No education, work history, client claims, user counts, or performance metrics have been invented. A resume link should be added once a verified resume is available.
+No education, work history, client claims, user counts, or performance metrics have been invented. A resume link should be added once a verified resume is available.
 
 ## Publication
 

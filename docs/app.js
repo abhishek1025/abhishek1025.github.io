@@ -58,8 +58,8 @@ const projects = {
     stack: ['React', 'Node.js', 'Express', 'MongoDB'],
     problem: 'Developers benefit from a shared place to ask questions, find peers, discover opportunities, and exchange knowledge.',
     features: ['Developer questions and answers', 'Developer directory and networking', 'Job board and event announcements', 'Mentorship features'],
-    note: 'This is a private repository. Source access is not publicly available.',
-    links: [{ label: 'Visit the community', url: 'https://developer-hub.vercel.app/' }, { label: 'Discuss this project', url: 'mailto:abhishekshrestha1025@gmail.com?subject=Developers%20Hub%20project' }]
+    note: 'Explore the React client and Node.js server in the project repository.',
+    links: [{ label: 'Visit the community', url: 'https://developer-hub.vercel.app/' }, { label: 'View source', url: 'https://github.com/abhishek1025/dev-hub' }]
   }
 };
 
