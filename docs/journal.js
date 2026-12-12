@@ -23,6 +23,24 @@ nameHeading.addEventListener('pointermove', event => {
 nameHeading.addEventListener('pointerleave', () => nameHeading.classList.remove('is-tracking'));
 
 const editor = document.querySelector('.hero-editor code');
+const scene = editor.closest('.editor-scene');
+const allowTilt = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+function resetTilt() {
+  scene.style.removeProperty('--tilt-x');
+  scene.style.removeProperty('--tilt-y');
+}
+scene.addEventListener('pointermove', event => {
+  if (!allowTilt.matches || event.pointerType !== 'mouse') return;
+  const bounds = scene.getBoundingClientRect();
+  const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+  const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+  scene.style.setProperty('--tilt-x', (y * 7) + 'deg');
+  scene.style.setProperty('--tilt-y', (-x * 7) + 'deg');
+});
+scene.addEventListener('pointerleave', resetTilt);
+scene.addEventListener('pointercancel', resetTilt);
+allowTilt.addEventListener('change', resetTilt);
+
 const walker = document.createTreeWalker(editor, NodeFilter.SHOW_TEXT);
 const tokens = [];
 while (walker.nextNode()) {
@@ -73,8 +91,8 @@ new IntersectionObserver(([entry]) => {
 typingMotion.addEventListener('change', syncTyping);
 document.addEventListener('visibilitychange', syncTyping);
 
-const choices = document.querySelectorAll('.project-choice');
-for (const choice of choices) {
+for (const choice of document.querySelectorAll('.project-choice')) {
+  const choices = choice.closest('.project-index').querySelectorAll('.project-choice');
   choice.addEventListener('click', () => {
     for (const option of choices) {
       const selected = option === choice;
