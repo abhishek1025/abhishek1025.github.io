@@ -9,18 +9,18 @@ siteHeader.classList.add('scroll-reveal');
 window.addEventListener('scroll', updateHeaderVisibility, { passive: true });
 window.addEventListener('pageshow', updateHeaderVisibility);
 
-const nameHeading = document.querySelector('#hero-title');
-const nameLines = nameHeading.querySelectorAll('.name-line');
-nameHeading.addEventListener('pointermove', event => {
-  if (event.pointerType !== 'mouse') return;
-  for (const line of nameLines) {
+for (const line of document.querySelectorAll('#hero-title .name-line')) {
+  line.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse') return;
     const bounds = line.getBoundingClientRect();
     const fraction = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
     line.style.setProperty('--scan-position', (70 - fraction * 40) + '%');
-  }
-  nameHeading.classList.add('is-tracking');
-});
-nameHeading.addEventListener('pointerleave', () => nameHeading.classList.remove('is-tracking'));
+    line.classList.add('is-tracking');
+  });
+  const stopTracking = () => line.classList.remove('is-tracking');
+  line.addEventListener('pointerleave', stopTracking);
+  line.addEventListener('pointercancel', stopTracking);
+}
 
 const editor = document.querySelector('.hero-editor code');
 const scene = editor.closest('.editor-scene');
@@ -110,20 +110,22 @@ for (const frame of document.querySelectorAll('.index-media')) {
   let inView = false;
   let wantsPlayback = !typingMotion.matches;
   function syncPlayback() {
-    if (inView && wantsPlayback && !document.hidden && !frame.closest('article').hidden) {
+    if (!dialog.open && inView && wantsPlayback && !document.hidden && !frame.closest('article').hidden) {
       video.play().catch(() => {});
     } else {
       video.pause();
     }
   }
   function updateLabel() {
-    control.textContent = video.paused ? 'Play' : 'Pause';
+    control.textContent = video.ended ? 'Replay' : video.paused ? 'Play' : 'Pause';
     control.setAttribute('aria-label', control.textContent + ' preview');
   }
   control.addEventListener('click', () => {
     wantsPlayback = video.paused;
     syncPlayback();
   });
+  video.addEventListener('ended', () => { wantsPlayback = false; updateLabel(); });
+  new MutationObserver(syncPlayback).observe(dialog, { attributes: true, attributeFilter: ['open'] });
   video.addEventListener('playing', updateLabel);
   video.addEventListener('pause', updateLabel);
   new IntersectionObserver(([entry]) => {
@@ -136,3 +138,75 @@ for (const frame of document.querySelectorAll('.index-media')) {
   });
   document.addEventListener('visibilitychange', syncPlayback);
 }
+
+// Keep positions in hero coordinates so a rebound always meets the visible edge.
+function animateHeroMarks(field) {
+  const enabled = matchMedia('(prefers-reduced-motion: no-preference)');
+  const marks = Array.from(field.children, (element, i) => ({
+    element, heading: i * 2.4 + .6, speed: 16 + (i * 7 % 13),
+    phase: i * 1.7, x: 0, y: 0, originX: 0, originY: 0, recoil: 0
+  }));
+  let width, height, size;
+  let visible = false;
+  let frame = 0;
+  let previous = 0;
+  let elapsed = 0;
+
+  function measure() {
+    if (!field.clientWidth) return;
+    size = marks[0].element.offsetWidth;
+    for (const mark of marks) {
+      mark.originX = mark.element.offsetLeft;
+      mark.originY = mark.element.offsetTop;
+      mark.x = width ? mark.x * field.clientWidth / width : mark.originX;
+      mark.y = height ? mark.y * field.clientHeight / height : mark.originY;
+    }
+    width = field.clientWidth;
+    height = field.clientHeight;
+  }
+
+  function move(now) {
+    const dt = previous ? Math.min((now - previous) / 1000, .05) : 0;
+    previous = now;
+    elapsed += dt;
+    for (const mark of marks) {
+      const wave = Math.sin(elapsed * .31 + mark.phase);
+      mark.heading += wave * .14 * dt;
+      mark.x += Math.cos(mark.heading) * mark.speed * dt;
+      mark.y += Math.sin(mark.heading) * mark.speed * dt;
+      mark.recoil *= Math.exp(-8 * dt);
+      if (mark.x < 0 || mark.x > width - size) {
+        mark.x = Math.max(0, Math.min(width - size, mark.x));
+        mark.heading = Math.PI - mark.heading;
+        mark.recoil = -.075;
+      }
+      if (mark.y < 0 || mark.y > height - size) {
+        mark.y = Math.max(0, Math.min(height - size, mark.y));
+        mark.heading = -mark.heading;
+        mark.recoil = .075;
+      }
+      const squash = 1 + mark.recoil;
+      mark.element.style.transform = `translate3d(${mark.x - mark.originX}px, ${mark.y - mark.originY}px, 0) perspective(480px) rotateY(${26 * wave}deg) rotateX(${12 * Math.cos(elapsed * .24 + mark.phase)}deg) scale(${squash}, ${1 / squash})`;
+    }
+    frame = requestAnimationFrame(move);
+  }
+
+  function sync() {
+    cancelAnimationFrame(frame);
+    previous = 0;
+    if (!enabled.matches) {
+      for (const mark of marks) mark.element.style.removeProperty('transform');
+    } else if (visible && !document.hidden) {
+      measure();
+      frame = requestAnimationFrame(move);
+    }
+  }
+  new ResizeObserver(measure).observe(field);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    sync();
+  }).observe(field);
+  enabled.addEventListener('change', sync);
+  document.addEventListener('visibilitychange', sync);
+}
+animateHeroMarks(document.querySelector('.hero-logos'));

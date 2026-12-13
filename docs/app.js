@@ -83,7 +83,6 @@ function showToast(message) {
 function showProject(key, trigger) {
   const project = projects[key];
   if (!project) return;
-  lastProjectTrigger = trigger;
   // All project content is local, authored data, never input from a visitor.
   content.innerHTML = `
     <h2 id="dialog-title">${project.title}</h2>
@@ -95,34 +94,48 @@ function showProject(key, trigger) {
     <p class="dialog-note">${project.note}</p>
     <div class="dialog-links">${project.links.map(link => `<a class="text-link" href="${link.url}" ${link.url.startsWith('https:') ? 'target="_blank" rel="noopener noreferrer"' : ''}>${link.label}<i data-lucide="arrow-up-right" aria-hidden="true"></i></a>`).join('')}</div>`;
   renderIcons();
+  openProjectDialog(trigger);
+}
+
+function openProjectDialog(trigger) {
+  lastProjectTrigger = trigger;
   dialog.showModal();
   document.body.classList.add('modal-open');
   dialog.scrollTop = 0;
 }
 
+for (const button of document.querySelectorAll('.more-details')) {
+  button.addEventListener('click', () => {
+    const card = button.closest('article');
+    const title = document.createElement('h2');
+    title.id = 'dialog-title';
+    const heading = document.getElementById(card.getAttribute('aria-labelledby'));
+    title.textContent = (heading.querySelector('strong') || heading).textContent;
+    const preview = card.querySelector('.row-visual, figure').cloneNode(true);
+    const video = preview.querySelector('video');
+    if (video) {
+      preview.querySelector('.clip-toggle').remove();
+      video.controls = true;
+    }
+    content.replaceChildren(title, preview, card.querySelector('template').content.cloneNode(true));
+    openProjectDialog(button);
+    if (video && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      video.muted = true;
+      video.play().catch(() => {});
+    }
+  });
+}
 document.querySelectorAll('[data-project]').forEach(button => {
   button.addEventListener('click', () => showProject(button.dataset.project, button));
 });
 document.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
-dialog.addEventListener('keydown', event => {
-  if (event.key !== 'Tab') return;
-  const controls = [...dialog.querySelectorAll('button, a[href]')];
-  const first = controls[0];
-  const last = controls[controls.length - 1];
-  if (event.shiftKey && document.activeElement === first) {
-    event.preventDefault();
-    last.focus();
-  } else if (!event.shiftKey && document.activeElement === last) {
-    event.preventDefault();
-    first.focus();
-  }
-});
 dialog.addEventListener('click', event => {
   if (event.target !== dialog) return;
   const rect = dialog.getBoundingClientRect();
   if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
 });
 dialog.addEventListener('close', () => {
+  content.replaceChildren();
   document.body.classList.remove('modal-open');
   lastProjectTrigger?.focus({ preventScroll: true });
 });
