@@ -1,0 +1,35 @@
+---
+import Elevation from './Elevation';
+import roles from '../data/experience.json';
+---
+
+<section class="wrap work-section" id="experience" aria-labelledby="experience-title">
+  <p class="eyebrow">02 / EXPERIENCE</p>
+  <div class="elevation-heading">
+    <h2 id="experience-title">
+      Development &amp; <em>leadership.</em>
+    </h2>
+    <Elevation kind="tower" />
+  </div>
+  <div class="roles">
+    {roles.map((role) => (
+      <article>
+        <div class="role-heading">
+          <span class="role-icon">
+            <i data-lucide={role.icon} aria-hidden="true"></i>
+          </span>
+          <div>
+            <h3>{role.title}</h3>
+            <p>{role.org}</p>
+          </div>
+        </div>
+        <p class="period">{role.dates}</p>
+        <p>{role.body}</p>
+        <div class="role-stat">
+          <strong>{role.value}</strong>
+          <span>{role.detail}</span>
+        </div>
+      </article>
+    ))}
+  </div>
+</section>

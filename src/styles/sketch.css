@@ -1,0 +1,24 @@
+.hero-body{grid-template-columns:1fr 1.06fr;gap:clamp(24px,4vw,64px)}
+#experience-title em{font:italic 1.12em Georgia,serif}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,84px);padding-block:32px}
+.roles article{display:flex;flex-direction:column;border-top:1px solid var(--line);padding-top:26px}
+.role-heading,.role-stat{display:flex;align-items:center;gap:18px}
+.role-icon{background:#203026;display:grid;place-items:center;width:48px;height:48px;flex:none;border-radius:50%;color:var(--lime)}
+.role-heading h3{font-size:clamp(1.2rem,2vw,1.55rem);margin-bottom:6px}
+.role-heading p,.period,.role-stat span{color:var(--muted)}
+.period{font:.82rem var(--mono);margin:22px 0 12px}
+.roles article>p:not(.period){max-width:57ch;padding-bottom:20px}
+.role-stat{margin-top:auto}
+.role-stat strong{font:italic 3.4rem/1.15 Georgia,serif;letter-spacing:-.065em;color:#34573a}
+.night .role-stat strong{color:var(--lime)}
+.role-stat span{font-size:.9rem;line-height:1.4}
+@media(max-width:960px){
+  .role-heading{align-items:start;gap:10px}
+}
+@media(max-width:760px){
+  .hero-body,.roles{grid-template-columns:1fr}
+  .roles{padding-block:20px}
+  .role-stat strong{font-size:2.8rem}
+  #shell-toggle{margin:0;padding:0;font:inherit}
+}
+.role-stat span {max-width: 19ch}

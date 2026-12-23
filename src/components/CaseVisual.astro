@@ -1,0 +1,213 @@
+---
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+---
+
+{id === 'camp' && (
+  <>
+    <figure class="camp-workflow">
+      <figcaption>From inspection to follow-up</figcaption>
+      <ol>
+        <li>
+          <b class="stage-num">01</b>Record findings
+        </li>
+        <li>
+          <b class="stage-num">02</b>Review evidence
+        </li>
+        <li>
+          <b class="stage-num">03</b>Complete repairs
+        </li>
+        <li>
+          <b class="stage-num">04</b>Verify follow-up
+        </li>
+      </ol>
+    </figure>
+    <figure class="inspection-sample">
+      <figcaption>
+        Inspection dashboard <small>Illustrative data</small>
+      </figcaption>
+      <dl>
+        <div>
+          <dt>Approvals</dt>
+          <dd>03</dd>
+        </div>
+        <div>
+          <dt>Maintenance</dt>
+          <dd>07</dd>
+        </div>
+        <div>
+          <dt>Follow-ups</dt>
+          <dd>02</dd>
+        </div>
+      </dl>
+    </figure>
+  </>
+)}
+{id === 'draw' && (
+  <>
+    <figure class="collaboration-preview">
+      <video
+        controls
+        playsinline
+        preload="none"
+        poster="/assets/draw-together.jpg"
+        src="/assets/draw-together-demo.mp4"
+        aria-label="Two guests editing the same board"
+      ></video>
+
+      <figcaption>Two guests editing the same board</figcaption>
+    </figure>
+  </>
+)}
+{id === 'hub' && (
+  <>
+    <figure class="collaboration-preview">
+      <video
+        controls
+        playsinline
+        preload="none"
+        poster="/assets/hub-question-preview.jpg"
+        src="/assets/developers-hub.webm"
+        aria-label="Opening a JavaScript question and reading its answer"
+      ></video>
+
+      <figcaption>Opening a JavaScript question and reading its answer</figcaption>
+    </figure>
+  </>
+)}
+{id === 'auth' && (
+  <>
+    <figure class="access">
+      <figcaption>GET /api/Taxes</figcaption>
+      <ol class="journal-sequence">
+        <li>JWT identity</li>
+        <li>TAX:READ policy</li>
+        <li>Permission lookup</li>
+      </ol>
+      <div>
+        <span>Read granted</span>
+        <code>200 OK</code>
+      </div>
+      <div>
+        <span>Read denied</span>
+        <code>403 Forbidden</code>
+      </div>
+    </figure>
+  </>
+)}
+{id === 'movies' && (
+  <>
+    <figure class="course-graphic ranking-chart">
+      <figcaption>
+        <strong>Did personalisation improve the top 20 recommendations?</strong>
+        <small>Mean NDCG@20 · 10 viewers · Higher is better</small>
+      </figcaption>
+      <div class="course-score">
+        <label for="score-personalised">Personalised model</label>
+        <b>0.384</b>
+        <meter id="score-personalised" min="0" max="1" value=".384">
+          0.384
+        </meter>
+      </div>
+      <div class="course-score">
+        <label for="score-baseline">Movie-average baseline</label>
+        <b>0.041</b>
+        <meter id="score-baseline" min="0" max="1" value=".041">
+          0.041
+        </meter>
+      </div>
+    </figure>
+  </>
+)}
+
+{id === 'outbreak' && (
+  <figure class="outbreak-map">
+    <figcaption>Exposure through a contact network</figcaption>
+    <svg
+      viewBox="0 0 400 176"
+      role="img"
+      aria-label="Illustrative network. Resident A is the source. Risk reaches B and C on day one, then D, E and F on day two."
+    >
+      <g class="network-days">
+        <text x="50" y="22">
+          Day 0
+        </text>
+        <text x="190" y="22">
+          Day 1
+        </text>
+        <text x="345" y="22">
+          Day 2
+        </text>
+      </g>
+      <g fill="none" stroke="#65796c" stroke-width="2">
+        <path d="M50 98 C115 98 120 61 190 61 M50 98 C115 98 120 137 190 137" />
+        <path d="M190 61 C260 61 275 49 345 49 M190 61 C270 61 267 99 345 99 M190 137 C265 137 275 99 345 99 M190 137 C260 137 275 150 345 150" />
+      </g>
+      <g class="risk-pulses" fill="none" stroke-linecap="round" aria-hidden="true">
+        <path class="risk-route" pathLength="100" d="M50 98 C115 98 120 61 190 61" />
+        <path class="risk-route" pathLength="100" d="M50 98 C115 98 120 137 190 137" />
+        <path class="risk-route next-wave" pathLength="100" d="M190 61 C260 61 275 49 345 49" />
+        <path class="risk-route next-wave" pathLength="100" d="M190 61 C270 61 267 99 345 99" />
+        <path class="risk-route next-wave" pathLength="100" d="M190 137 C265 137 275 99 345 99" />
+        <path class="risk-route next-wave" pathLength="100" d="M190 137 C260 137 275 150 345 150" />
+      </g>
+      <g class="network-residents">
+        <circle cx="50" cy="98" r="22" fill="none" stroke="#edaa82" stroke-dasharray="2 4" />
+        <circle cx="50" cy="98" r="15" fill="#ffae73" />
+        <text x="50" y="98">
+          A
+        </text>
+        <circle class="day-one" cx="190" cy="61" r="14" />
+        <text x="190" y="61">
+          B
+        </text>
+        <circle class="day-one" cx="190" cy="137" r="14" />
+        <text x="190" y="137">
+          C
+        </text>
+        <circle class="day-two" cx="345" cy="49" r="13" />
+        <text x="345" y="49">
+          D
+        </text>
+        <circle class="day-two" cx="345" cy="99" r="13" />
+        <text x="345" y="99">
+          E
+        </text>
+        <circle class="day-two" cx="345" cy="150" r="13" />
+        <text x="345" y="150">
+          F
+        </text>
+      </g>
+    </svg>
+    <div class="dose-plan">
+      <strong>Example allocation · 2 doses available</strong>
+      <p>One dose each. Choose the highest combined benefit.</p>
+      <ul aria-label="Illustrative treatment benefits">
+        <li>
+          <b>B · 0.8</b> Selected
+        </li>
+        <li>
+          <b>C · 0.6</b> Selected
+        </li>
+        <li>
+          <b>E · 0.3</b> Deferred
+        </li>
+      </ul>
+    </div>
+  </figure>
+)}
+{id === 'cells' && (
+  <figure class="cell-pair">
+    <figcaption>Test predictions</figcaption>
+    <div>
+      <img src="/assets/cell-example-13509.png" width="40" height="40" alt="Epithelial cell" />
+      <span>Epithelial → epithelial</span>
+    </div>
+    <div>
+      <img src="/assets/cell-example-13506.png" width="40" height="40" alt="Cell labelled other" />
+      <span>Other → fibroblast</span>
+    </div>
+  </figure>
+)}

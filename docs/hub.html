@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Developers Hub | Abhishek Shrestha</title>
+  <meta name="description" content="How can a new question get noticed while useful older answers stay easy to find?">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="journal.css">
+  <link rel="stylesheet" href="studio.css">
+  <script src="studio.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to case study</a>
+  <header class="site-header case-header">
+    <a class="wordmark" href="index.html" aria-label="Abhishek Shrestha, home">as<span>.</span></a>
+    <button class="theme" aria-label="Dark mode" aria-pressed="false" hidden>◐</button>
+    <a class="back" href="index.html#preview-hub">← Back to portfolio</a>
+  </header>
+  <main id="main">
+    <div class="case-hero"><div class="wrap case-intro">
+      <p class="eyebrow">CASE 03 / Community Q&amp;A</p>
+      <h1>Developers Hub<em class="name-dot">.</em></h1>
+      <p class="lede">How can a new question get noticed while useful older answers stay easy to find?</p>
+      <p class="stack">React · Express · Node.js · MongoDB</p>
+      <a class="text-link" href="https://developer-hub.vercel.app/">Live demo ↗</a><a class="text-link" href="https://github.com/abhishek1025/dev-hub">View source ↗</a>
+    </div></div>
+    <div class="case-body wrap">
+      <aside aria-label="Project walkthrough">
+        <figure class="collaboration-preview">
+            <video controls playsinline preload="none" poster="assets/hub-question-preview.jpg" src="assets/developers-hub.webm" aria-label="Opening a JavaScript question and reading its answer"></video>
+
+            <figcaption>Opening a JavaScript question and reading its answer</figcaption>
+          </figure>
+        <ol class="case-flow"><li><span>01</span>A developer votes on a post</li><li><span>02</span>MongoDB updates the vote, total and reputation</li><li><span>03</span>A background job refreshes the feed order</li></ol>
+      </aside>
+      <div>
+        <section><p class="eyebrow">01 / 04</p><h2>A feed for Nepali developers</h2><p>I built a platform used by 100+ developers to post questions, compare answers and find peers. A daily job imported 300+ listings from external APIs. A feed sorted only by votes favours posts that have already had time to collect them. A strictly chronological feed quickly buries useful discussions.</p></section>
+        <section><p class="eyebrow">02 / 04</p><h2>Keeping a vote consistent</h2><p>A vote affects three pieces of data. I put the individual vote, the post total and the author’s reputation change in one transaction. A failed write cannot leave reputation out of step with the vote.</p></section>
+        <section><p class="eyebrow">03 / 04</p><h2>Refreshing the order</h2><p>I combined net votes with publication time and moved score refreshes to a background job. Each minute, the job processes groups of 100 updates, finishing a group before retrieving the next.</p></section>
+        <section><p class="eyebrow">04 / 04</p><h2>What the reader sees</h2><p>The vote and reputation belong together immediately. The position in the feed can wait for a refresh. Separating those requirements keeps the ranking calculation out of the voting request, at the cost of a short delay before a post moves.</p></section>
+      </div>
+    </div>
+  </main>
+  <footer class="case-footer wrap"><a href="index.html#contact">Contact Abhishek</a><a href="auth.html">Next · Dynamic Authorization →</a></footer>
+</body>
+</html>

@@ -1,0 +1,79 @@
+---
+import Elevation from '../components/Elevation';
+import { getCollection } from 'astro:content';
+import type { InferGetStaticPropsType } from 'astro';
+import Site from '../layouts/Site.astro';
+import CaseVisual from '../components/CaseVisual.astro';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return projects.map(({ id, data }, i) => ({
+    params: { project: id },
+    props: { id, data, next: projects[(i + 1) % projects.length] },
+  }));
+}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { id, data, next } = Astro.props;
+const elevations = {
+  draw: 'bridge',
+  camp: 'tower',
+  hub: 'terrace',
+  auth: 'arch',
+  movies: 'library',
+  outbreak: 'bridge',
+  cells: 'arch',
+} as const;
+const number = (n: number) => String(n).padStart(2, '0');
+---
+
+<Site project={id} title={data.title + ' | Abhishek Shrestha'} description={data.description}>
+  <div class="case-hero">
+    <div class="wrap case-intro">
+      <p class="eyebrow">
+        CASE {number(data.order)} / {data.category}
+      </p>
+      <div class="elevation-heading">
+        <h1>
+          {data.title}
+          <em class="name-dot">.</em>
+        </h1>
+        <Elevation kind={elevations[id as keyof typeof elevations] ?? 'bridge'} />
+      </div>
+      <p class="lede">{data.description}</p>
+      <p class="stack">{data.stack}</p>
+      {data.links.map(({ href, label }) => (
+        <a class={href.startsWith('/') ? 'button button-lime' : 'text-link'} href={href}>
+          {label}
+        </a>
+      ))}
+    </div>
+  </div>
+  <div class="case-body wrap">
+    <aside aria-label="Project walkthrough">
+      <CaseVisual id={id} />
+      <ol class="case-flow">
+        {data.flow.map((step, i) => (
+          <li>
+            <span>{number(i + 1)}</span>
+            {step}
+          </li>
+        ))}
+      </ol>
+    </aside>
+    <div>
+      {data.sections.map(({ heading, body }, i) => (
+        <section>
+          <p class="eyebrow">
+            {number(i + 1)} / {number(data.sections.length)}
+          </p>
+          <h2>{heading}</h2>
+          <p>{body}</p>
+        </section>
+      ))}
+    </div>
+  </div>
+  <footer class="case-footer wrap" slot="footer">
+    <a href="/#contact">Contact Abhishek</a>
+    <a href={'/' + next.id + '.html'}>Next · {next.data.title} →</a>
+  </footer>
+</Site>

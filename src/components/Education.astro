@@ -1,0 +1,219 @@
+---
+import Elevation from './Elevation';
+---
+
+<section class="coursework-section" id="education" aria-labelledby="education-title">
+  <div class="wrap work-section">
+    <p class="eyebrow">04 / EDUCATION</p>
+    <div class="elevation-heading">
+      <h2 id="education-title">
+        Education &amp; <em>coursework.</em>
+      </h2>
+      <Elevation kind="library" />
+    </div>
+    <ol class="degree-path" aria-label="Degrees">
+      <li>
+        <span>
+          Jul 2025 – Jul 2027 <em>Expected</em>
+        </span>
+        <h3>Master of Information Technology</h3>
+        <p>RMIT University · Melbourne</p>
+      </li>
+      <li>
+        <span>
+          Dec 2021 – Dec 2024 <em>GPA 3.5/4 · Grade 79%</em>
+        </span>
+        <h3>BSc (Hons) Computing</h3>
+        <p>
+          London Metropolitan University <small>Studied at Islington College</small>
+        </p>
+      </li>
+    </ol>
+    <h3 class="eyebrow coursework-heading">RMIT academic projects</h3>
+    <div class="course-register">
+      <a class="course-study" id="preview-outbreak" href="/outbreak.html">
+        <svg viewBox="0 0 50 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M6 20L23 7L43 13L28 32L6 20L43 13M23 7L28 32" />
+          {[
+            [6, 20],
+            [23, 7],
+            [43, 13],
+            [28, 32],
+          ].map(([cx, cy]) => (
+            <circle cx={cx} cy={cy} r="4" fill="var(--paper)" />
+          ))}
+        </svg>
+        <div>
+          <small>Python · Algorithms · Semester 2</small>
+          <h4>Graph-based outbreak simulator</h4>
+          <p>
+            One network, two ways to store it. I compared how much work each takes to find a resident’s
+            contacts.
+          </p>
+        </div>
+        <span>Read case study →</span>
+      </a>
+      <a class="course-study" id="preview-movies" href="/movies.html">
+        <svg viewBox="0 0 50 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M3 34H47M7 30V17H14V30ZM21 30V5H28V30ZM35 30V12H42V30Z" fill="var(--wash)" />
+        </svg>
+        <div>
+          <small>Recommender systems · Semester 3</small>
+          <h4>MovieLens recommendation engine</h4>
+          <p>
+            Across 10 test viewers, personalised rankings scored 0.384 against 0.041 for a movie-average
+            baseline on NDCG@20.
+          </p>
+        </div>
+        <span>Read case study →</span>
+      </a>
+      <a class="course-study" id="preview-cells" href="/cells.html">
+        <svg viewBox="0 0 50 40" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M8 20L16 6H32L40 20L32 34H16ZM16 6L12 1M40 20H49M8 20H0M16 34L12 39M32 34L36 39M32 6L36 1" />
+          <circle cx="24" cy="20" r="7" fill="var(--wash)" />
+        </svg>
+        <div>
+          <small>Machine learning · Semester 3</small>
+          <h4>Colon tissue image classification</h4>
+          <p>
+            The classifier scored 0.639 macro F1. Looking at individual classes revealed which cells it
+            struggled to recognise.
+          </p>
+        </div>
+        <span>Read case study →</span>
+      </a>
+    </div>
+  </div>
+</section>
+<style>
+  .degree-path {
+    position: relative;
+    list-style: none;
+    padding: 0;
+    margin: 32px 0 48px;
+  }
+  .degree-path:before {
+    content: '';
+    position: absolute;
+    inset: 25% auto 25% 6px;
+    border-left: 1px dashed var(--accent);
+  }
+  .degree-path li {
+    display: grid;
+    grid-template-columns: 24% 43% 1fr;
+    align-items: center;
+    position: relative;
+    min-height: 108px;
+    padding: 18px 0 18px 36px;
+  }
+  .degree-path li:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: calc(50% - 6px);
+    width: 11px;
+    height: 11px;
+    border: 1px solid var(--accent);
+    background: var(--paper);
+    border-radius: 50%;
+  }
+  .degree-path li:first-child:before {
+    background: var(--accent);
+    box-shadow: 0 0 0 5px var(--wash);
+  }
+  .degree-path span,
+  .course-study small,
+  .coursework-heading {
+    font: 0.78rem/1.6 var(--mono);
+    color: var(--muted);
+  }
+  .degree-path em,
+  .degree-path small {
+    display: block;
+    color: var(--accent);
+    font-style: normal;
+  }
+  .degree-path h3,
+  .course-study h4 {
+    font: 400 clamp(1.45rem, 2.25vw, 2.2rem)/1.12 var(--display);
+    letter-spacing: -0.035em;
+    padding-right: 18px;
+  }
+  .degree-path li + li:after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 36px;
+    border-top: 1px solid var(--line);
+  }
+  .coursework-heading {
+    margin-bottom: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .course-register {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .course-study {
+    display: grid;
+    grid-template-columns: 64px 1fr auto;
+    align-items: center;
+    gap: 24px;
+    border-top: 1px solid var(--line);
+    padding: 26px 0;
+  }
+  .course-study svg {
+    width: 52px;
+    color: var(--accent);
+  }
+  .course-study h4 {
+    margin: 6px 0 9px;
+  }
+  .course-study p {
+    max-width: 66ch;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .course-study span {
+    font-size: 0.95rem;
+    color: var(--accent);
+    border-bottom: 1px solid currentColor;
+  }
+  .course-study:is(:hover, :focus-visible) h4 {
+    color: var(--accent);
+  }
+  .course-study:target {
+    scroll-margin-top: 22px;
+  }
+  @media (max-width: 900px) {
+    .degree-path li {
+      grid-template-columns: 1fr;
+      gap: 6px;
+      padding-left: 28px;
+    }
+    .degree-path h3 {
+      padding: 0;
+    }
+    .degree-path {
+      margin: 10px 0 32px;
+    }
+
+    .course-study {
+      grid-template-columns: 34px 1fr;
+      align-items: start;
+      gap: 12px;
+    }
+    .course-study svg {
+      width: 32px;
+      margin-top: 4px;
+    }
+    .course-study span {
+      grid-column: 2;
+      justify-self: start;
+    }
+    .course-study p {
+      font-size: 0.94rem;
+    }
+  }
+</style>

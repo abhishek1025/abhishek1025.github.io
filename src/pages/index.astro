@@ -1,0 +1,37 @@
+---
+import Site from '../layouts/Site.astro';
+import Hero from '../components/Hero.astro';
+import Experience from '../components/Experience.astro';
+import Projects from '../components/Projects.astro';
+import Lab from '../components/Lab';
+import Education from '../components/Education.astro';
+import About from '../components/About.astro';
+import Contact from '../components/Contact.astro';
+---
+
+<Site
+  title="Abhishek Shrestha | Full-Stack Developer"
+  description="Melbourne full-stack developer building collaborative whiteboards, inspection workflows and permission-based APIs with React, TypeScript, Node.js and .NET."
+>
+  <Hero />
+  <Projects />
+  <Experience />
+  <Lab client:load />
+  <Education />
+  <About />
+  <Contact />
+  <Fragment slot="footer">
+    <footer class="site-footer wrap">
+      <span>
+        &copy; <span id="year">{new Date().getFullYear()}</span> Abhishek Shrestha
+      </span>
+      <a href="#home">
+        Back to top <i data-lucide="arrow-up" aria-hidden="true"></i>
+      </a>
+    </footer>
+    <div class="toast" role="status" aria-live="polite"></div>
+  </Fragment>
+</Site>
+<script>
+  import '../scripts/home';
+</script>

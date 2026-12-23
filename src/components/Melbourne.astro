@@ -1,0 +1,300 @@
+---
+const series = (n: number) => Array.from({ length: n }, (_, i) => i);
+---
+
+<svg
+  class="melbourne"
+  viewBox="-2680 0 6260 641"
+  preserveAspectRatio="xMidYMax slice"
+  aria-hidden="true"
+  xmlns="http://www.w3.org/2000/svg"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.6"
+  stroke-linejoin="round"
+>
+  <defs>
+    <clipPath id="bridge-track">
+      <rect x="-2680" y="485" width="6260" height="128" />
+    </clipPath>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path pathLength="1" d="M-1 1L1 -1M0 6L6 0M5 7L7 5" stroke-width=".85" />
+    </pattern>
+    <g id="bay">
+      <path pathLength="1" d="M0 0H61V163H0Z" fill="var(--paper)" />
+      <path
+        pathLength="1"
+        d="M0 5H61M0 11H61M0 73H61M0 78H61M0 84H61M5 11V73M56 11V73M5 84V163M56 84V163"
+      />
+      {series(2).map((i) => (
+        <g transform={`translate(${11 + i * 22} 17)`}>
+          <path pathLength="1" d="M0 49V8Q8 -7 17 8V49ZM0 13H17M0 30H17M8 13V49" />
+          <path pathLength="1" d="M2 48V15H15V48Z" fill="url(#hatch)" opacity=".55" />
+        </g>
+      ))}
+      <path pathLength="1" d="M11 163V113A19 19 0 0 1 50 113V163Z" fill="url(#hatch)" />
+      <path
+        pathLength="1"
+        d="M8 163V113A22 22 0 0 1 53 113V163M11 116H50M30 94V163M0 118H10M51 118H61"
+      />
+    </g>
+    <g id="clock" fill="var(--paper)">
+      <circle r="25" />
+      <circle r="21" />
+      {series(12).map((i) => (
+        <path pathLength="1" transform={`rotate(${i * 30})`} d="M0 -20V-16" />
+      ))}
+      <path pathLength="1" d="M-9 -6L0 0L10 -11" fill="none" stroke-width="2.7" />
+    </g>
+    <g id="finial">
+      <path
+        pathLength="1"
+        d="M-14 0V-10H-10V-35L0 -55L10 -35V-10H14V0ZM-10 -10H10M-10 -34H10M0 -55V-69"
+        fill="var(--paper)"
+      />
+      <circle cy="-57" r="3" fill="currentColor" />
+    </g>
+    <g id="plane-tree">
+      <path pathLength="1" d="M-3 603V547L-24 520M3 603V547L24 520M0 558V489" />
+      <path
+        pathLength="1"
+        d="M-2 551C-38 554 -57 534 -46 511C-60 483 -38 462 -24 463C-8 430 23 451 26 469C50 469 59 495 47 508C61 540 31 556 -2 551Z"
+        fill="var(--paper)"
+      />
+      <path
+        pathLength="1"
+        d="M0 564V480M0 528L-26 500M0 518L25 491M0 540L30 523M-15 512V488M13 505V480"
+      />
+      <path pathLength="1" d="M-40 515Q-47 541 -6 548L-8 533Z" fill="url(#hatch)" stroke="none" />
+    </g>
+    <g id="viaduct">
+      <path pathLength="1" d="M0 603V469H156V603H142C136 452 20 452 14 603Z" fill="var(--paper)" />
+      <path pathLength="1" d="M0 481H156M8 603C15 442 141 442 148 603M0 461H156M0 452H156" />
+      {series(13).map((i) => (
+        <path pathLength="1" d={`M${i * 12} 452v17`} />
+      ))}
+      <path pathLength="1" d="M0 487L35 487Q9 512 4 560H0Z" fill="url(#hatch)" />
+    </g>
+  </defs>
+  <!-- Distant city blocks drawn on the same datum as the station. -->
+  <g id="outer-blocks" opacity=".36">
+    {series(24).map((i) => {
+      const x = -2720 + i * 85,
+        y = 255 + ((i * 77) % 137);
+      return (
+        <g transform={`translate(${x} ${y})`}>
+          <path
+            pathLength="1"
+            fill="var(--paper)"
+            d={`M0 ${450 - y}V0l59 -14 26 9V${450 - y}M59 -14V${450 - y}`}
+          />
+          {series(6).map((j) => (
+            <path pathLength="1" d={`M${5 + j * 9} 2V${440 - y}`} stroke-width="1" />
+          ))}
+        </g>
+      );
+    })}
+  </g>
+  <use href="#outer-blocks" transform="translate(900 0) scale(-1 1)" />
+  <g opacity=".42" stroke-width="1.5">
+    {[
+      -675, -603, -509, -421, -331, -276, -180, -86, 5, 885, 967, 1030, 1130, 1192, 1282, 1372, 1482,
+    ].map((x, i) => {
+      const y = [350, 271, 360, 230, 323, 153, 274, 324, 366, 366, 320, 265, 364, 215, 315, 260, 358][i];
+      return (
+        <g transform={`translate(${x} ${y})`}>
+          <path pathLength="1" d={`M0 ${600 - y}V0L56 -12L90 3V${600 - y}Z`} fill="var(--paper)" />
+          <path pathLength="1" d={`M56 -12V${600 - y}M12 -3V-15H42V-9M33 -15V-42`} />
+          {series(5).map((j) => (
+            <path pathLength="1" d={`M${7 + 10 * j} ${7 - j * 2}V${590 - y}`} stroke-width=".8" />
+          ))}
+          {series(Math.floor((584 - y) / 16)).map((j) => (
+            <path pathLength="1" d={`M0 ${12 + 16 * j}l56 -12 34 15`} stroke-width=".8" />
+          ))}
+        </g>
+      );
+    })}
+    <path d="M-640 326H31M872 326H1540M-225 72V625M1221 126V625" stroke-dasharray="10 7" />
+  </g>
+  <g transform="translate(1050 0)">
+    <path pathLength="1" d="M-55 587Q-2 375 0 165Q2 375 55 587M0 165V72M-7 175H7M-10 195H10" />
+    {series(19).map((i) => {
+      const w = 3 + i * i * 0.14;
+      return <path pathLength="1" d={`M${-w} ${190 + i * 20}l${2 * w} 20h${-2 * w}l${2 * w} -20`} />;
+    })}
+  </g>
+  <rect x="-2680" y="452" width="6260" height="150" fill="var(--paper)" stroke="none" />
+  {series(14).map((i) => (
+    <g>
+      <use href="#viaduct" x={-887 - i * 156} />
+      <use href="#viaduct" x={1629 + i * 156} />
+      {i % 2 === 0 && (
+        <>
+          <use href="#plane-tree" x={-805 - i * 156} />
+          <use href="#plane-tree" x={1712 + i * 156} />
+        </>
+      )}
+    </g>
+  ))}
+  {[-731, -575, -419, -263, -107, 849, 1005, 1161, 1317, 1473].map((x) => (
+    <use href="#viaduct" x={x} />
+  ))}
+  {[-512, -438, -141, -53, 932, 1144, 1216, 1470].map((x) => (
+    <use href="#plane-tree" x={x} />
+  ))}
+  <path pathLength="1" d="M-2680 603H3580M-2680 610H3580M-2680 516H3580M-2680 630H3580" />
+  {[-605, -315, 1216, 1510].map((x) => (
+    <path pathLength="1" d={`M${x} 603V475m-30 15h60l-30 20 -30 -20`} />
+  ))}
+  <!-- Construction lines and registration marks -->
+  <g opacity=".38" stroke-width="1">
+    <path
+      d="M12 604H891M12 388H891M12 318H891M355 22V669M225 236V646M485 236V646M729 136V646M35 291V651M865 291V651"
+      stroke-dasharray="8 5"
+    />
+    <path
+      pathLength="1"
+      d="M22 630H879M35 643V617M865 643V617M28 637L42 623M858 637L872 623M219 636L231 624M479 636L491 624M57 248H504M57 242V254M485 242V254"
+    />
+    <circle cx="355" cy="315" r="121" />
+    <path
+      pathLength="1"
+      d="M20 93H50M35 78V108M850 93H880M865 78V108M20 680H50M35 665V695M850 680H880M865 665V695"
+    />
+  </g>
+  <circle cx="593" cy="269" r="157" fill="var(--wash)" stroke="none" />
+  <g stroke-width="1.2" opacity=".65">
+    <path
+      pathLength="1"
+      d="M581 189q12 -4 20 6q3 -11 17 -13M630 158q8 -2 13 5q4 -9 12 -10M609 218q7 -2 12 5q4 -8 13 -10"
+    />
+    <path pathLength="1" d="M66 328H205M97 320H169M755 296H864M770 288H821" />
+  </g>
+  <!-- Clock tower and side elevations -->
+  <path pathLength="1" d="M41 427L70 380H828L859 427Z" fill="var(--paper)" />
+  <path pathLength="1" d="M41 427L70 380H828L859 427Z" fill="url(#hatch)" opacity=".45" />
+  {series(13).map((i) => (
+    <use href="#bay" x={56 + i * 61} y="428" />
+  ))}
+  <path pathLength="1" d="M46 422H859V429H46Z" fill="var(--paper)" />
+  <g transform="translate(729 0)" fill="var(--paper)">
+    <path
+      pathLength="1"
+      d="M-42 589V321H42V589ZM-48 322V314H48V322ZM-38 314L-32 283L-22 272L0 201L22 272L32 283L38 314Z"
+    />
+    <path pathLength="1" d="M-30 311L-21 286L0 216L21 286L30 311Z" fill="url(#hatch)" />
+    <path
+      pathLength="1"
+      d="M0 213V164M-29 285H29M-39 306H39M-34 324V590M34 324V590M-43 392H43M-43 399H43"
+    />
+    <circle cy="196" r="4" />
+    <use href="#clock" y="357" />
+    {series(3).map((i) => (
+      <path pathLength="1" d={`M${-24 + i * 18} 491v-66q6 -17 12 0v66Z`} fill="url(#hatch)" />
+    ))}
+    <path pathLength="1" d="M-25 587V535A25 25 0 0 1 25 535V587Z" fill="url(#hatch)" />
+  </g>
+  <!-- Ribbed dome, lantern and arched station entrance -->
+  <g transform="translate(355 0)" fill="var(--paper)" stroke-width="2">
+    <path
+      pathLength="1"
+      d="M-26 190V149H26V190ZM-31 149L-25 143Q-23 123 0 111Q23 123 25 143L31 149ZM0 112V60M-6 87H6"
+    />
+    <circle cy="104" r="4" />
+    {series(5).map((i) => (
+      <path pathLength="1" d={`M${-21 + 9 * i} 180v-21q3 -7 6 0v21Z`} fill="url(#hatch)" />
+    ))}
+    <path pathLength="1" d="M-107 319Q-107 205 -30 187H30Q107 205 107 319Z" fill="var(--wash)" />
+    {[-1, 1].map((side) => (
+      <g transform={`scale(${side} 1)`} fill="none">
+        {[16, 45, 72, 96].map((w) => (
+          <path
+            pathLength="1"
+            d={`M${w} 318Q${w} 217 ${w * 0.28} 187M${w - 4} 318Q${w - 4} 217 ${w * 0.28 - 3} 187`}
+            stroke-width="1.4"
+          />
+        ))}
+        <path pathLength="1" d="M0 212Q53 212 74 226M0 288Q81 288 104 299" stroke-width="1" />
+      </g>
+    ))}
+    <path pathLength="1" d="M-34 181H34V189H-34ZM-114 313H114V322H-114ZM-105 322H105V366H-105Z" />
+    {series(13).map((i) => (
+      <path pathLength="1" d={`M${-99 + 15.5 * i} 361v-25q6 -12 12 0v25Z`} fill="url(#hatch)" />
+    ))}
+    <path pathLength="1" d="M-130 591V370H-97L0 328L97 370H130V591Z" />
+    <path pathLength="1" d="M-132 379H-95L0 337L95 379H132M-104 386H104M-132 393H132M-128 402H128" />
+    <use href="#clock" y="364" transform="translate(0 55) scale(.85)" />
+    {[-111, 111].map((x) => (
+      <g transform={`translate(${x} 370)`}>
+        <use href="#finial" />
+        <path pathLength="1" d="M-14 32V221H14V32ZM-10 39H10V117H-10ZM-10 129H10V215H-10Z" />
+        <path pathLength="1" d="M-5 45V111M5 45V111M-5 136V210M5 136V210" stroke-width="1" />
+      </g>
+    ))}
+    <path
+      pathLength="1"
+      d="M-85 589V498A85 85 0 0 1 85 498V589ZM-77 498A77 77 0 0 1 77 498Z"
+      fill="url(#hatch)"
+    />
+    <path pathLength="1" d="M-64 498A64 64 0 0 1 64 498Z" />
+    {series(11).map((i) => (
+      <path
+        pathLength="1"
+        d="M0 498V434"
+        transform={`rotate(${(i - 5) * 15} 0 498)`}
+        stroke-width="1.5"
+      />
+    ))}
+    <path pathLength="1" d="M-97 497H97V521H-97Z" />
+    <text
+      y="513"
+      text-anchor="middle"
+      font-family="serif"
+      font-size="12"
+      letter-spacing="2"
+      stroke="none"
+      fill="currentColor"
+    >
+      FLINDERS STREET
+    </text>
+    {series(9).map((i) => (
+      <g transform={`translate(${(i - 4) * 18} 534)`}>
+        <circle r="7" />
+        <path pathLength="1" d={`M0 -5V0l${i % 2 ? 3 : -3} 2`} stroke-width="1" />
+      </g>
+    ))}
+    <path pathLength="1" d="M-94 589H94V596H-94ZM-102 596H102V602H-102Z" />
+  </g>
+  <path
+    pathLength="1"
+    d="M23 603H877M46 610H854M25 516H875M53 603V477M847 603V477M43 489H100L53 509M857 489H800L847 509"
+  />
+  <g class="service" clip-path="url(#bridge-track)">
+    <g class="tram" fill="var(--accent)" stroke="var(--accent)" stroke-width="2">
+      <path d="M551 548L572 516H605L578 548M564 516H611" fill="none" />
+      <rect x="492" y="551" width="186" height="47" rx="7" />
+      <path d="M500 551L511 545H658L670 551Z" />
+      {series(12).map((i) => (
+        <rect
+          x={497 + i * 15}
+          y="557"
+          width="11"
+          height={i === 1 || i === 10 ? 34 : 20}
+          rx="1.5"
+          fill="var(--paper)"
+          stroke="none"
+        />
+      ))}
+      <path d="M493 583H677" stroke="var(--paper)" />
+      <path d="M515 557V590M648 557V590M492 591H678" stroke="var(--paper)" stroke-width="1.4" />
+      <rect x="566" y="547" width="38" height="9" rx="2" fill="var(--paper)" />
+      <text x="585" y="554" text-anchor="middle" font-size="7" font-family="monospace" stroke="none">
+        35 CITY
+      </text>
+      {[514, 533, 637, 656].map((x) => (
+        <circle cx={x} cy="599" r="4" />
+      ))}
+      <circle cx="673" cy="589" r="3" fill="var(--lime)" stroke="none" />
+    </g>
+  </g>
+</svg>

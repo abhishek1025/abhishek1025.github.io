@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Camp Inspection | Abhishek Shrestha</title>
+  <meta name="description" content="An inspector taps Save. The connection drops. How can they tell whether to submit again?">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="journal.css">
+  <link rel="stylesheet" href="studio.css">
+  <script src="studio.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to case study</a>
+  <header class="site-header case-header">
+    <a class="wordmark" href="index.html" aria-label="Abhishek Shrestha, home">as<span>.</span></a>
+    <button class="theme" aria-label="Dark mode" aria-pressed="false" hidden>◐</button>
+    <a class="back" href="index.html#preview-camp">← Back to portfolio</a>
+  </header>
+  <main id="main">
+    <div class="case-hero"><div class="wrap case-intro">
+      <p class="eyebrow">CASE 01 / Field operations · Qatar</p>
+      <h1>Camp Inspection<em class="name-dot">.</em></h1>
+      <p class="lede">An inspector taps Save. The connection drops. How can they tell whether to submit again?</p>
+      <p class="stack">React · Express · Node.js · MongoDB</p>
+      <a class="button button-lime" href="index.html#lab-camp">Try the demo ↗</a>
+    </div></div>
+    <div class="case-body wrap">
+      <aside aria-label="Project walkthrough">
+        <figure class="camp-workflow">
+              <figcaption>From inspection to follow-up</figcaption>
+              <ol>
+                <li><b class="stage-num">01</b>Record findings</li>
+                <li><b class="stage-num">02</b>Review evidence</li>
+                <li><b class="stage-num">03</b>Complete repairs</li>
+                <li><b class="stage-num">04</b>Verify follow-up</li>
+              </ol>
+            </figure><figure class="inspection-sample">
+              <figcaption>Inspection dashboard <small>Illustrative data</small></figcaption>
+              <dl>
+                <div><dt>Approvals</dt><dd>03</dd></div>
+                <div><dt>Maintenance</dt><dd>07</dd></div>
+                <div><dt>Follow-ups</dt><dd>02</dd></div>
+              </dl>
+            </figure>
+        <ol class="case-flow"><li><span>01</span>Inspector submits findings with a stable key</li><li><span>02</span>API checks the inspector and submission key</li><li><span>03</span>MongoDB saves related changes together</li></ol>
+      </aside>
+      <div>
+        <section><p class="eyebrow">01 / 04</p><h2>The field problem</h2><p>I built an inspection workflow for a security company in Qatar. Inspectors attach evidence, maintenance staff complete repairs and reviewers verify the result. Losing a confirmation can leave an inspector unsure whether a report exists. A second copy would leave reviewers with two records for the same visit.</p></section>
+        <section><p class="eyebrow">02 / 04</p><h2>Making a retry safe</h2><p>I tied each submission key to the user who sent it. A retry uses the original key, so the server can find an existing inspection. A unique index enforces that rule even when requests arrive close together.</p></section>
+        <section><p class="eyebrow">03 / 04</p><h2>Two records, one decision</h2><p>A follow-up changes the original inspection and creates a second record. I check that the original is still at the expected stage and save both changes in a transaction. If either write fails, the stage and evidence must still agree.</p></section>
+        <section><p class="eyebrow">04 / 04</p><h2>What I tested</h2><p>I forced the follow-up save to fail and checked the original stage, condition and comments after rollback. I also tested a stale workflow stage. These tests cover different failure points, before a write and during it.</p></section>
+      </div>
+    </div>
+  </main>
+  <footer class="case-footer wrap"><a href="index.html#contact">Contact Abhishek</a><a href="draw.html">Next · Draw Together →</a></footer>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Draw Together | Abhishek Shrestha</title>
+  <meta name="description" content="Two people edit the same drawing. One presses Undo. Whose changes should disappear?">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="journal.css">
+  <link rel="stylesheet" href="studio.css">
+  <script src="studio.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to case study</a>
+  <header class="site-header case-header">
+    <a class="wordmark" href="index.html" aria-label="Abhishek Shrestha, home">as<span>.</span></a>
+    <button class="theme" aria-label="Dark mode" aria-pressed="false" hidden>◐</button>
+    <a class="back" href="index.html#preview-draw">← Back to portfolio</a>
+  </header>
+  <main id="main">
+    <div class="case-hero"><div class="wrap case-intro">
+      <p class="eyebrow">CASE 02 / Real-time collaboration</p>
+      <h1>Draw Together<em class="name-dot">.</em></h1>
+      <p class="lede">Two people edit the same drawing. One presses Undo. Whose changes should disappear?</p>
+      <p class="stack">Next.js · TypeScript · Canvas · WebSockets · PostgreSQL</p>
+      <a class="button button-lime" href="index.html#lab-draw">Try the demo ↗</a><a class="text-link" href="https://draw-together-1q74.onrender.com/">Open whiteboard ↗</a><a class="text-link" href="https://github.com/abhishek1025/Draw-Together">View source ↗</a>
+    </div></div>
+    <div class="case-body wrap">
+      <aside aria-label="Project walkthrough">
+        <figure class="collaboration-preview">
+            <video controls playsinline preload="none" poster="assets/draw-together.jpg" src="assets/draw-together-demo.mp4" aria-label="Two guests editing the same board"></video>
+
+            <figcaption>Two guests editing the same board</figcaption>
+          </figure>
+        <ol class="case-flow"><li><span>01</span>Canvas stores the local draft</li><li><span>02</span>Express saves a shared board in PostgreSQL</li><li><span>03</span>A WebSocket room distributes guest edits</li></ol>
+      </aside>
+      <div>
+        <section><p class="eyebrow">01 / 04</p><h2>Start without an account</h2><p>I wanted someone to sketch immediately and decide later whether to invite a collaborator. Drafts stay in the browser. Choosing Share saves the drawing and creates an invitation link that opens the same board in a second session.</p></section>
+        <section><p class="eyebrow">02 / 04</p><h2>Undo without erasing a teammate</h2><p>Imagine moving a rectangle and then watching a teammate rename it. Restoring the whole earlier snapshot could remove the new name. I keep before and after states for an edit and check the current shape against the expected state before applying an undo.</p></section>
+        <section><p class="eyebrow">03 / 04</p><h2>Keeping arrows attached</h2><p>A connector refers to shape IDs. When a shape moves, the board recalculates the endpoints from its bounds. The PNG exporter uses the same geometry, so the exported arrows meet the shapes where they do on screen.</p></section>
+        <section><p class="eyebrow">04 / 04</p><h2>A deployment trade-off</h2><p>The current deployment keeps live rooms and presence on one instance. Scaling across instances would require a way to coordinate messages between them. The embedded recording shows two guest sessions, while the lab demonstrates message delay locally.</p></section>
+      </div>
+    </div>
+  </main>
+  <footer class="case-footer wrap"><a href="index.html#contact">Contact Abhishek</a><a href="hub.html">Next · Developers Hub →</a></footer>
+</body>
+</html>

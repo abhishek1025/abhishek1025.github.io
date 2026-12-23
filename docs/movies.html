@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MovieLens | Abhishek Shrestha</title>
+  <meta name="description" content="Would a personalised list put films a viewer liked closer to the top than a list based on average ratings?">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="journal.css">
+  <link rel="stylesheet" href="studio.css">
+  <script src="studio.js" defer></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to case study</a>
+  <header class="site-header case-header">
+    <a class="wordmark" href="index.html" aria-label="Abhishek Shrestha, home">as<span>.</span></a>
+    <button class="theme" aria-label="Dark mode" aria-pressed="false" hidden>◐</button>
+    <a class="back" href="index.html#preview-movies">← Back to portfolio</a>
+  </header>
+  <main id="main">
+    <div class="case-hero"><div class="wrap case-intro">
+      <p class="eyebrow">CASE 05 / RMIT coursework · Recommender systems</p>
+      <h1>MovieLens<em class="name-dot">.</em></h1>
+      <p class="lede">Would a personalised list put films a viewer liked closer to the top than a list based on average ratings?</p>
+      <p class="stack">Collaborative filtering · Implicit ALS · NDCG@20</p>
+      <a class="button button-lime" href="index.html#lab-movies">Try the demo ↗</a>
+    </div></div>
+    <div class="case-body wrap">
+      <aside aria-label="Project walkthrough">
+        <figure class="course-graphic ranking-chart">
+            <figcaption><strong>Did personalisation improve the top 20 recommendations?</strong><small>Mean NDCG@20 · 10 viewers · Higher is better</small></figcaption>
+            <div class="course-score"><label for="score-personalised">Personalised model</label><b>0.384</b><meter id="score-personalised" min="0" max="1" value=".384">0.384</meter></div>
+            <div class="course-score"><label for="score-baseline">Movie-average baseline</label><b>0.041</b><meter id="score-baseline" min="0" max="1" value=".041">0.041</meter></div>
+          </figure>
+        <ol class="case-flow"><li><span>01</span>Hold back ratings for ten viewers</li><li><span>02</span>Rank unseen films for each viewer</li><li><span>03</span>Compare the first twenty results with a baseline</li></ol>
+      </aside>
+      <div>
+        <section><p class="eyebrow">01 / 04</p><h2>What counts as a good list?</h2><p>A rating prediction can look accurate while a viewer’s favourite film sits far down the list. I evaluated the first twenty recommendations using NDCG@20, which gives more credit when relevant films appear near the top.</p></section>
+        <section><p class="eyebrow">02 / 04</p><h2>Building the comparison</h2><p>I explored neighbourhood methods and whether genre information helped item-based predictions. For personalised ranking I used implicit alternating least squares to learn patterns from high ratings. I compared the results with a movie-average baseline.</p></section>
+        <section><p class="eyebrow">03 / 04</p><h2>Reading the result</h2><p>Across the ten held-out viewers, the personalised model reached a mean NDCG@20 of 0.384. The movie-average baseline scored 0.041. The personalised ranking did better on this sample. Ten viewers are too few to establish how well it would work across the whole audience.</p></section>
+        <section><p class="eyebrow">04 / 04</p><h2>An inspectable example</h2><p>The lab uses a small hand-labelled film catalogue. Each matching genre adds one point, so you can trace exactly why a title moved. The coursework results above come from the ratings experiment, separate from this demonstration.</p></section>
+      </div>
+    </div>
+  </main>
+  <footer class="case-footer wrap"><a href="index.html#contact">Contact Abhishek</a><a href="camp.html">Next · Camp Inspection →</a></footer>
+</body>
+</html>

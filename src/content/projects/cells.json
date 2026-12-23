@@ -1,0 +1,36 @@
+{
+  "order": 7,
+  "title": "Colon tissue image classification",
+  "category": "RMIT coursework · Machine learning",
+  "description": "How well can a model recognise cell types in images from patients it has never seen? I tested that question using small microscope images and examined the errors class by class.",
+  "stack": "Python · Logistic regression · Support vector machines · CNNs",
+  "links": [
+    {
+      "href": "/#education",
+      "label": "All coursework →"
+    }
+  ],
+  "flow": [
+    "Separate images by patient",
+    "Compare models on validation data",
+    "Inspect errors on 2,037 held-out images"
+  ],
+  "sections": [
+    {
+      "heading": "Keeping patients separate",
+      "body": "The dataset contained 20,280 RGB images from 98 patients. Only a subset had cell-type labels. I kept all images from the same patient together to avoid testing on patients already seen during training. That left 5,912 labelled images for training, 1,947 for validation and 2,037 for testing."
+    },
+    {
+      "heading": "Choosing a model",
+      "body": "I used logistic regression as a baseline and compared it with a support vector machine and a convolutional neural network. Their validation macro F1 scores were 0.518, 0.567 and 0.575. Training with augmented images raised the CNN score to 0.589. Averaging the two CNNs gave a slightly lower score."
+    },
+    {
+      "heading": "Where the model struggled",
+      "body": "On the held-out test set, macro F1 was 0.639. That score gives each class equal weight. Looking at recall told a more specific story. Only 44.85% of images labelled “other” were identified correctly. The two examples show a correct prediction and a mistake."
+    },
+    {
+      "heading": "What the result supports",
+      "body": "This was a coursework comparison on a single patient split. The test set had no patients in common with training, but I did not evaluate the model on images from an independent hospital. The results do not establish clinical performance."
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+---
+import Melbourne from './Melbourne.astro';
+---
+
+<section class="city-cover" id="home" aria-labelledby="hero-title">
+  <div class="wrap city-layout">
+    <div class="city-copy">
+      <p class="open-line">
+        <span></span> Open to internships &amp; junior roles
+      </p>
+      <h1 id="hero-title">
+        From sketch to <em>software.</em>
+      </h1>
+      <p class="intro-line">
+        <strong>Abhishek Shrestha</strong> <span>·</span> Full-stack developer in Melbourne
+      </p>
+      <div class="city-actions">
+        <a href="#work" class="button button-lime">
+          Explore my work <i data-lucide="arrow-down" aria-hidden="true"></i>
+        </a>
+        <a href="#lab" class="lab-link">
+          Try the lab <i data-lucide="arrow-down-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+    <Melbourne />
+  </div>
+  <div class="wrap city-caption">
+    <a href="#education">
+      RMIT University <span>/</span> <span class="course">Master of Information Technology</span>
+    </a>
+    <div class="city-time">
+      <button id="pause-city" hidden aria-pressed="false" aria-label="Pause city animation">
+        Ⅱ
+      </button>
+      Melbourne, AU <span></span> <time id="mel-time"></time>
+    </div>
+  </div>
+</section>
+<script>
+  const city = document.querySelector<HTMLElement>('.city-cover')!;
+  const clock = document.querySelector<HTMLTimeElement>('#mel-time')!;
+  const formatter = new Intl.DateTimeFormat('en-AU', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+    timeZone: 'Australia/Melbourne',
+  });
+  function updateTime() {
+    clock.textContent = formatter.format(new Date());
+  }
+  updateTime();
+  setInterval(updateTime, 15000);
+  const pause = document.querySelector<HTMLButtonElement>('#pause-city')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const sync = () => {
+    pause.hidden = reduced.matches;
+  };
+  reduced.addEventListener('change', sync);
+  sync();
+  pause.onclick = () => {
+    const paused = city.classList.toggle('paused');
+    pause.textContent = paused ? '▶' : 'Ⅱ';
+    pause.setAttribute('aria-pressed', String(paused));
+    pause.setAttribute('aria-label', paused ? 'Play city animation' : 'Pause city animation');
+  };
+  new IntersectionObserver(([entry]) =>
+    city.classList.toggle('offscreen', !entry.isIntersecting),
+  ).observe(city);
+</script>
+<script>
+  // Project the visible edges into the SVG so the tram resets just beyond either edge.
+  const drawing = document.querySelector<SVGSVGElement>('.melbourne')!;
+  const track = drawing.querySelector<SVGRectElement>('#bridge-track rect')!;
+  new ResizeObserver(() => {
+    const { width, height } = drawing.getBoundingClientRect();
+    if (!height) return;
+    const half = Math.min(
+      drawing.viewBox.baseVal.width / 2,
+      (width * drawing.viewBox.baseVal.height) / (2 * height),
+    );
+    track.setAttribute('x', String(450 - half));
+    track.setAttribute('width', String(half * 2));
+    drawing.style.setProperty('--track-start', -half - 250 + 'px');
+    drawing.style.setProperty('--track-end', half + 10 + 'px');
+  }).observe(drawing);
+</script>

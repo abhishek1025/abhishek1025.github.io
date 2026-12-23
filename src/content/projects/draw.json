@@ -1,0 +1,44 @@
+{
+  "order": 2,
+  "title": "Draw Together",
+  "category": "Real-time collaboration",
+  "description": "Two people edit the same drawing. One presses Undo. Whose changes should disappear?",
+  "stack": "Next.js · TypeScript · Canvas · WebSockets · PostgreSQL",
+  "links": [
+    {
+      "href": "/#lab-draw",
+      "label": "Try the demo ↗"
+    },
+    {
+      "href": "https://draw-together-1q74.onrender.com/",
+      "label": "Open whiteboard ↗"
+    },
+    {
+      "href": "https://github.com/abhishek1025/Draw-Together",
+      "label": "View source ↗"
+    }
+  ],
+  "flow": [
+    "Canvas stores the local draft",
+    "Express saves a shared board in PostgreSQL",
+    "A WebSocket room distributes guest edits"
+  ],
+  "sections": [
+    {
+      "heading": "Start without an account",
+      "body": "I wanted someone to sketch immediately and decide later whether to invite a collaborator. Drafts stay in the browser. Choosing Share saves the drawing and creates an invitation link that opens the same board in a second session."
+    },
+    {
+      "heading": "Undo without erasing a teammate",
+      "body": "Imagine moving a rectangle and then watching a teammate rename it. Restoring the whole earlier snapshot could remove the new name. I keep before and after states for an edit and check the current shape against the expected state before applying an undo."
+    },
+    {
+      "heading": "Keeping arrows attached",
+      "body": "A connector refers to shape IDs. When a shape moves, the board recalculates the endpoints from its bounds. The PNG exporter uses the same geometry, so the exported arrows meet the shapes where they do on screen."
+    },
+    {
+      "heading": "A deployment trade-off",
+      "body": "The current deployment keeps live rooms and presence on one instance. Scaling across instances would require a way to coordinate messages between them. The embedded recording shows two guest sessions, while the lab demonstrates message delay locally."
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+---
+import { getEntry } from 'astro:content';
+import Elevation from './Elevation';
+import ProjectIndex from './ProjectIndex';
+import '../styles/projects.css';
+
+const summaries = {
+  draw: [
+    'Collaborative whiteboard',
+    'Sketch together in real time and undo your own edits without removing someone else’s work.',
+  ],
+  camp: [
+    'Field inspections · Qatar',
+    'Track an inspection from the first photo through repairs and final sign-off, even if a connection drops.',
+  ],
+  hub: [
+    'Developer community',
+    'A place for Nepali developers to ask questions, vote on answers and find jobs.',
+  ],
+  auth: [
+    'API permissions',
+    'Grant access to individual actions, so someone who can read a record can’t necessarily change it.',
+  ],
+};
+const projects = await Promise.all(
+  Object.entries(summaries).map(async ([id, [category, summary]]) => {
+    const project = await getEntry('projects', id);
+    if (!project) throw Error('Missing project ' + id);
+    const { title, stack, links } = project.data;
+    const source = links.find((link) => link.href.startsWith('https://github.com/'))?.href;
+    const live = links.find((link) => link.href.startsWith('https://') && link.href !== source)?.href;
+    return { id, title, category, summary, stack, source, live };
+  }),
+);
+---
+
+<section class="work-section wrap" id="work" aria-labelledby="work-title">
+  <p class="eyebrow">01 / PROJECTS</p>
+  <div class="journal-heading">
+    <div class="elevation-heading">
+      <h2 id="work-title">
+        Selected <em>projects.</em>
+      </h2>
+      <Elevation kind="bridge" />
+    </div>
+    <a
+      class="text-link"
+      href="https://github.com/abhishek1025"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      GitHub ↗
+    </a>
+  </div>
+  <ProjectIndex client:load projects={projects} />
+  <noscript>
+    {projects.map((project) => (
+      <p>
+        <a href={project.id + '.html'}>{project.title} →</a>
+      </p>
+    ))}
+  </noscript>
+</section>

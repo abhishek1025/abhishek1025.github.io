@@ -4,240 +4,481 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#151615">
-  <meta name="description" content="Abhishek Shrestha, software developer seeking internships in Melbourne. Selected React, Node.js and .NET projects, from hotel operations to dynamic authorization.">
-  <meta property="og:title" content="Abhishek Shrestha | Software Developer">
-  <meta property="og:description" content="Interfaces with care. Systems with purpose. Explore my software projects and RMIT coursework.">
+  <meta name="description" content="Melbourne full-stack developer building collaborative whiteboards, inspection workflows and permission-based APIs with React, TypeScript, Node.js and .NET.">
+  <meta property="og:title" content="Abhishek Shrestha | Full-Stack Developer">
+  <meta property="og:description" content="Melbourne full-stack developer building collaborative whiteboards, inspection workflows and permission-based APIs with React, TypeScript, Node.js and .NET.">
   <meta property="og:type" content="website">
-  <title>Abhishek Shrestha | Software Developer</title>
+  <meta property="og:url" content="https://abhishek1025.github.io/">
+  <meta property="og:image" content="https://abhishek1025.github.io/assets/social-preview.jpg">
+  <meta property="og:image:alt" content="Abhishek Shrestha, full-stack developer in Melbourne">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Abhishek Shrestha | Full-Stack Developer</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23d7fa52'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial,sans-serif' font-size='35' font-weight='700' fill='%23151615'%3Eas%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="journal.css">
   <script src="assets/lucide.min.js" defer></script>
+  <link rel="stylesheet" href="studio.css">
+  <script src="studio.js" defer></script>
+  <script src="lab.js" defer></script>
   <script src="app.js" defer></script>
   <script src="journal.js" defer></script>
+  <script src="sketch.js" defer></script>
+  <link rel="stylesheet" href="sketch.css">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a href="#home" class="wordmark" aria-label="Abhishek Shrestha, home">as<span>.</span></a>
-    <nav aria-label="Main navigation">
-      <a href="#work">Work</a>
-      <a href="#more-work">More work</a>
+    <button class="theme" hidden aria-label="Dark mode" aria-pressed="false">◐</button>
+    <button class="menu" hidden aria-controls="navigation" aria-expanded="false">Menu <i data-lucide="menu" aria-hidden="true"></i></button>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="#experience">Experience</a>
+      <a href="#work">Projects</a>
+      <a href="#lab" data-lab hidden>Lab</a>
+      <a href="#education">Education</a>
       <a href="#about">About</a>
-      <a href="#contact" class="nav-contact">Let's talk <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      <!-- Add the résumé download here and in .hero-actions when the public PDF is ready. -->
+      <a href="#contact" class="nav-contact">Contact <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
     </nav>
   </header>
   <main id="main">
     <section class="hero" id="home" aria-labelledby="hero-title">
-      <div class="hero-logos" aria-hidden="true">
-        <span class="floating-mark" style="--mark: url(assets/tech/python.svg)"></span>
-        <span class="floating-mark" style="--mark: url(assets/tech/java.svg)"></span>
-        <span class="floating-mark" style="--mark: url(assets/tech/react.svg)"></span>
-        <span class="floating-mark" style="--mark: url(assets/tech/nodejs.svg)"></span>
-        <span class="floating-mark" style="--mark: url(assets/tech/mongodb.svg)"></span>
-        <span class="floating-mark" style="--mark: url(assets/tech/typescript.svg)"></span>
-        <span class="floating-mark" style="--mark: url(assets/tech/csharp.svg)"></span>
-        <span class="floating-mark" style="--mark: url(assets/tech/postgresql.svg)"></span>
-        <span class="floating-mark" style="--mark: url(assets/tech/git.svg)"></span>
-        <span class="floating-mark" style="--mark: url(assets/tech/nextjs.svg)"></span>
-        <span class="floating-mark" style="--mark: url(assets/tech/docker.svg)"></span>
-      </div>
       <div class="hero-content wrap">
         <div class="hero-top">
-          <span class="availability"><span class="status-dot"></span> OPEN TO INTERNSHIPS</span>
+          <span class="availability"><span class="status-dot"></span> OPEN TO INTERNSHIPS &amp; JUNIOR ROLES</span>
           <span class="location"><i data-lucide="map-pin" aria-hidden="true"></i> Melbourne, Australia</span>
         </div>
         <div class="hero-body">
           <div class="hero-main">
-            <p class="eyebrow">SOFTWARE DEVELOPER</p>
-            <h1 id="hero-title"><span class="name-line" data-name="Abhishek">Abhishek</span><br><span class="name-line surname" data-name="Shrestha">Shrestha</span><span class="name-dot">.</span></h1>
-            <p class="hero-intro">I turn ideas into working web apps.</p>
-            <a href="#work" class="button button-lime">See my work <i data-lucide="arrow-down" aria-hidden="true"></i></a>
+            <p class="eyebrow">FULL-STACK DEVELOPER</p>
+            <h1 id="hero-title"><span class="name-line">Abhishek</span><br><span class="name-line surname">Shrestha</span><span class="name-dot">.</span></h1>
+            <p class="hero-intro">I build tools for teams with React, TypeScript and Node.js, from a shared whiteboard to a field inspection system.</p>
+            <a class="study-link" href="#education">Master of Information Technology · RMIT <span>Expected July 2027</span></a>
+            <div class="hero-actions">
+              <a href="#work" class="button button-lime">See my work <i data-lucide="arrow-down" aria-hidden="true"></i></a>
+              <a class="button hero-contact" href="#contact">Contact me</a>
+              <a href="#lab" data-lab hidden class="lab-link">Explore the lab ↘</a>
+            </div>
           </div>
           <div class="editor-scene">
-            <figure class="hero-editor" role="img" aria-label="Code typing out a TypeScript profile for Abhishek Shrestha">
-            <figcaption><i data-lucide="file-code-2" aria-hidden="true"></i> developer.ts</figcaption>
-            <pre aria-hidden="true"><code><b>export const</b> developer = {
+            <figure class="hero-editor">
+              <figcaption>
+                <button id="desk-toggle" aria-pressed="true" hidden>Sketchbook</button>
+                <button id="code-toggle" aria-pressed="false" hidden>developer.ts</button>
+                <button id="shell-toggle" hidden aria-expanded="false" aria-controls="shell">&gt;_ Terminal</button>
+              </figcaption>
+              <div id="desk" hidden>
+                <div class="paper">
+                  <svg id="sketch" viewBox="0 0 580 352" role="img" aria-label="A hand-drawn laptop, plant and steaming coffee. The laptop screen previews the selected project.">
+                    <defs>
+                      <pattern id="hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(35)"><path d="M0 0V6" stroke="#9aaf99" stroke-width="1.6"/></pattern>
+                    </defs>
+                    <g fill="none" stroke="#e7eddb" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                      <path opacity=".4" d="M24 300Q230 296 554 301M115 308Q289 304 488 309M58 317L103 316M442 318L512 316"/>
+                      <g class="plant">
+                        <path fill="#334d37" d="M71 235Q74 197 34 187Q30 221 71 235ZM77 206Q43 173 71 139Q91 176 77 206ZM80 224Q79 189 114 179Q114 214 80 224Z"/>
+                        <path d="M76 245Q75 211 72 171M77 224L101 195M78 241L48 201"/>
+                        <path fill="#1a271f" d="M45 236L109 235L101 297L57 297Z"/><path fill="url(#hatch)" d="M51 250L62 294L98 294L91 290L67 285Z"/>
+                        <path d="M46 246L106 245M63 265v3M88 265v3M70 272q6 7 12 0"/>
+                      </g>
+                      <path fill="#1c2921" d="M132 260L140 72Q140 58 155 58L428 54Q441 54 442 68L451 260Z"/>
+                      <path fill="#101b15" d="M149 241L157 78L425 74L434 240Z"/>
+                      <path d="M159 99L425 95" opacity=".6"/>
+                      <path stroke="#d7fa52" stroke-width="5" d="M169 88h1M181 88h1M193 88h1"/>
+                      <path fill="#27392a" d="M132 259L451 257L491 288L103 291Z"/>
+                      <path fill="url(#hatch)" d="M104 292L490 289Q487 301 469 302L125 304Q109 304 104 292Z"/>
+                      <path d="M158 265L431 264L444 274L146 275ZM248 282L332 281M171 270L421 269" stroke-width="1.7"/>
+                      <g transform="translate(286 251)" stroke="#d7fa52"><path d="M-9 -4l-5 4 5 4M8 -4l5 4-5 4M-2 5L2 -5"/></g>
+                      <g id="scenes">
+                        <g>
+                          <rect x="183" y="144" width="79" height="48" rx="10" fill="#344536"/>
+                          <path stroke="#d7fa52" fill="#33471e" d="M348 124L402 166L349 210L294 168Z"/>
+                          <path d="M263 167H290L282 160M290 167L282 174"/>
+                          <path stroke="#d7fa52" d="M204 158l-10 10 10 10M236 158l10 10-10 10M224 156l-8 23"/>
+                          <path d="M336 169l9 9 18-22"/>
+                          <g class="pencil-cursor"><path fill="#d7fa52" stroke="#132114" d="M244 177l10 30 6-11 13-3Z"/><rect x="261" y="199" width="50" height="23" rx="5" stroke="none" fill="#d7fa52"/><text x="286" y="215" font-size="14" text-anchor="middle" fill="#121912" stroke="none">Abhi</text></g>
+                        </g>
+                        <g hidden="">
+                          <path d="M181 143L231 111L279 142V210H182ZM214 210V168H243V210M194 142H207M251 142H264"/>
+                          <rect x="300" y="120" width="95" height="101" rx="8" fill="#263b2d"/>
+                          <path stroke="#d7fa52" d="M316 142l5 5 10-12M316 169l5 5 10-12M316 196l5 5 10-12"/>
+                          <path d="M343 143h34M343 170h34M343 197h23"/>
+                        </g>
+                        <g hidden="">
+                          <path d="M189 120H337Q347 120 347 130V162Q347 175 336 175H233L211 195V175H189Q180 175 180 165V130Q180 120 189 120Z"/>
+                          <path d="M203 140H306M203 155H259"/>
+                          <path fill="#31482b" stroke="#d7fa52" d="M267 164H392Q402 164 402 174V198Q402 207 392 207H375V222L354 207H267Q257 207 257 198V174Q257 164 267 164Z"/>
+                          <path stroke="#d7fa52" d="M279 186H379"/>
+                        </g>
+                      </g>
+                      <path fill="#1a271f" d="M469 232Q501 236 527 231L522 286Q518 297 497 296Q474 296 473 285Z"/>
+                      <path d="M528 242C563 231 556 279 525 272M470 232Q502 220 526 231"/>
+                      <path stroke="#d7fa52" d="M496 255C483 242 478 262 497 273C518 260 508 243 496 255Z"/>
+                      <path class="steam" d="M486 213C469 197 504 197 485 176M507 209C489 193 522 188 506 167"/>
+                      <g class="spark" stroke="#d7fa52"><path d="M99 61Q100 79 115 81Q100 82 98 99Q97 82 81 81Q96 79 99 61ZM483 92Q483 111 499 112Q483 114 482 132Q481 115 465 113Q481 110 483 92ZM512 57V74M503 66H521M58 111V125M51 118H65"/></g>
+                      <path stroke="#d7fa52" d="M243 36L235 20M271 33L273 12M299 34L310 20"/>
+                    </g>
+                    <g id="ink" fill="none" stroke="#d7fa52" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"></g>
+                  </svg>
+                  <div class="sketch-tools">
+                    <button id="pen" aria-pressed="false" aria-label="Draw on the sketch" title="Draw on the sketch"><i data-lucide="pencil"></i></button>
+                    <button id="erase" disabled aria-label="Clear your marks" title="Clear your marks"><i data-lucide="eraser"></i></button>
+                  </div>
+                </div>
+                <div class="desk-bottom">
+                  <button id="prev-project" aria-label="Previous project">←</button>
+                  <a id="open-project" href="draw.html" aria-live="polite">Draw Together ↗</a>
+                  <button id="next-project" aria-label="Next project">→</button>
+                </div>
+              </div>
+              <pre><code><b>export const</b> developer = {
   name: <em>"Abhishek Shrestha"</em>,
-  location: <em>"Melbourne"</em>,
-  role: <em>"Software Developer"</em>,
-  stack: [
-    <em>"TypeScript"</em>, <em>"React"</em>,
-    <em>"Python"</em>, <em>"C#"</em>,
-    <em>"Node.js"</em>, <em>"PostgreSQL"</em>
+  focus: <em>"Full-stack development"</em>,
+  frontend: [<em>"React"</em>, <em>"Next.js"</em>],
+  backend: [<em>"Node.js"</em>, <em>"ASP.NET Core"</em>],
+  data: [<em>"PostgreSQL"</em>, <em>"MongoDB"</em>],
+  interests: [
+    <em>"Real-time collaboration"</em>,
+    <em>"Machine learning"</em>
   ]
 } <b>as const</b>;</code></pre>
+              <div id="shell" hidden>
+                <div role="log" id="history"></div>
+                <form id="command"><label for="prompt">as ~ $</label><input id="prompt" maxlength="64" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Portfolio command" placeholder="Type help"><button>Run ↵</button></form>
+                <div id="shortcuts"><button>help</button><button>projects</button><button>lab</button><button>debug</button></div>
+              </div>
             </figure>
           </div>
         </div>
       </div>
     </section>
+    <section class="wrap work-section" id="experience" aria-labelledby="experience-title">
+      <p class="eyebrow">01 / EXPERIENCE</p>
+      <h2 id="experience-title">Development &amp; <em>leadership.</em></h2>
+      <div class="roles">
+        <article>
+          <div class="role-heading">
+            <span class="role-icon"><i data-lucide="braces" aria-hidden="true"></i></span>
+            <div><h3>Software Developer Intern</h3><p>Protozoa Host Pvt. Ltd.</p></div>
+          </div>
+          <p class="period">Jun 2023 – Oct 2023</p>
+          <p>I built menu management and an admin dashboard for a point-of-sale system. On a healthcare project, I worked in a team of six developers on patient registration, appointment scheduling and live updates.</p>
+          <div class="role-stat"><strong>12+</strong><span>REST APIs built with<br>Express and MongoDB</span></div>
+        </article>
+        <article>
+          <div class="role-heading">
+            <span class="role-icon"><i data-lucide="presentation" aria-hidden="true"></i></span>
+            <div><h3>Senior Club Coordinator</h3><p>Islington Web Development Club</p></div>
+          </div>
+          <p class="period">Jan 2023 – May 2024</p>
+          <p>I taught JavaScript, TypeScript and React in peer workshops. I worked with eight committee members to run 5+ hackathons and website recreation contests, handling logistics and troubleshooting during events.</p>
+          <div class="role-stat"><strong>100+</strong><span>students reached across<br>10+ hands-on workshops</span></div>
+        </article>
+      </div>
+      <article class="index-preview" id="preview-camp" aria-labelledby="title-camp">
+          <div class="inspection-visual">
+            <figure class="camp-workflow">
+              <figcaption>From inspection to follow-up</figcaption>
+              <ol>
+                <li><i data-lucide="clipboard-list" aria-hidden="true"></i>Record findings</li>
+                <li><i data-lucide="clipboard-check" aria-hidden="true"></i>Review evidence</li>
+                <li><i data-lucide="wrench" aria-hidden="true"></i>Complete repairs</li>
+                <li><i data-lucide="list-checks" aria-hidden="true"></i>Verify follow-up</li>
+              </ol>
+            </figure>
+            <figure class="inspection-sample">
+              <figcaption>Inspection dashboard <small>Illustrative data</small></figcaption>
+              <dl>
+                <div><dt>Approvals</dt><dd>03</dd></div>
+                <div><dt>Maintenance</dt><dd>07</dd></div>
+                <div><dt>Follow-ups</dt><dd>02</dd></div>
+              </dl>
+            </figure>
+          </div>
+          <div class="project-brief">
+            <small>Industry project · Qatar</small>
+            <h3 id="title-camp">Camp Inspection Management System</h3>
+            <p class="stack">React · Express · Node.js · MongoDB</p>
+            <p>I built an inspection workflow for a security company in Qatar. Inspectors record findings and photos, maintenance teams complete repairs, and reviewers verify the work before approval.</p>
+            <h4 class="project-note-title">Engineering highlights</h4>
+            <ul class="project-highlights">
+              <li><strong>Workflow validation.</strong> Follow-up checks that the inspection is still at the expected stage.</li>
+              <li><strong>Atomic updates.</strong> One MongoDB transaction saves the findings and advances the inspection to approval.</li>
+              <li><strong>Failure testing.</strong> I forced a save to fail and verified that the stage, comments and condition stayed unchanged.</li>
+            </ul>
+            <details class="engineering-note">
+              <summary>Case study · Interrupted submissions <i data-lucide="chevron-down" aria-hidden="true"></i></summary>
+              <div class="note-content"><h4>Did the inspection save?</h4>
+                <p>A connection can drop after the server saves an inspection but before the inspector gets a confirmation. Retrying could create a duplicate.</p>
+                <ol class="journal-sequence"><li>Submit with a key</li><li>Connection drops</li><li>Retry with the same key</li></ol>
+                <p>I used a submission key tied to the inspector’s account so a retry can find the saved inspection. A unique database index prevents duplicate keys for that user.</p>
+                <h4>What if a follow-up fails?</h4>
+                <p>The original inspection and the follow-up must agree. I tested a forced failure during the second save and checked that the original stage, comments and condition stayed unchanged.</p></div>
+            </details>
+            <div class="case-links"><a href="camp.html">Read case study →</a><a href="#lab-camp" data-lab hidden>Try the workflow ↗</a></div>
+          </div>
+        </article>
+    </section>
+
     <section class="work-section wrap" id="work" aria-labelledby="work-title">
-      <p class="eyebrow">WORK</p>
-      <div class="journal-heading"><h2 id="work-title">Selected projects</h2><a class="text-link" href="https://github.com/abhishek1025" target="_blank" rel="noopener noreferrer">GitHub <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div>
-      <div class="project-index">
-        <div class="project-switcher">
-          <button class="project-choice" id="choose-draw" aria-expanded="true" aria-controls="preview-draw" type="button"><strong>Draw Together</strong></button>
-          <button class="project-choice" id="choose-camp" aria-expanded="false" aria-controls="preview-camp" type="button"><strong>Camp Inspection</strong></button>
-          <button class="project-choice" type="button" id="choose-movies" aria-controls="preview-movies" aria-expanded="false"><strong>MovieLens</strong></button>
-          <button class="project-choice" type="button" id="choose-outbreak" aria-controls="preview-outbreak" aria-expanded="false"><strong>Outbreak Simulator</strong></button>
-        </div>
-        <article class="index-preview" id="preview-draw" aria-labelledby="title-draw">
+      <p class="eyebrow">02 / WORK</p>
+      <div class="journal-heading"><h2 id="work-title">Featured projects</h2><a class="text-link" href="https://github.com/abhishek1025" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+      <article class="index-preview" id="preview-draw" aria-labelledby="title-draw">
           <figure class="collaboration-preview">
-          <div class="index-media"><video loop muted playsinline preload="none" poster="assets/draw-together.jpg" src="assets/draw-together-demo.mp4" aria-label="Two guests editing the same board"></video><button class="clip-toggle" type="button" aria-label="Play preview">Play</button></div>
-          <figcaption>The recording shows the same board in two guest sessions.</figcaption>
-        </figure>
+            <video controls playsinline preload="none" poster="assets/draw-together.jpg" src="assets/draw-together-demo.mp4" aria-label="Two guests editing the same board"></video>
+            <button class="watch" hidden type="button"><i data-lucide="maximize" aria-hidden="true"></i> Watch demo</button>
+            <figcaption>Two guests editing the same board</figcaption>
+          </figure>
           <div class="project-brief">
             <small>Collaborative whiteboard</small>
             <h3 id="title-draw">Draw Together</h3>
-            <p>Guests can turn a prompt into an editable diagram and draw together on the same board.</p>
+            <p class="stack">Next.js · TypeScript · Canvas · WebSockets · PostgreSQL</p>
+            <p>I built a whiteboard where guests can turn a prompt into an editable diagram and work on it together without creating an account.</p>
             <h4 class="project-note-title">Engineering highlights</h4>
             <ul class="project-highlights">
-              <li><strong>Live collaboration.</strong> WebSockets synchronise edits across guest sessions.</li>
+              <li><strong>Live collaboration.</strong> Guests see each other’s edits and cursors over WebSockets.</li>
               <li><strong>Connector geometry.</strong> Connectors track shape IDs and recalculate endpoints when shapes move. PNG export uses the same geometry.</li>
-              <li><strong>Shared undo.</strong> Undo checks the current shape state to preserve newer edits by other guests.</li>
+              <li><strong>Shared undo.</strong> If another guest has changed a shape since my edit, undo leaves their work intact.</li>
             </ul>
             <div class="entry-actions">
               <a class="live-launch" href="https://draw-together-1q74.onrender.com/" target="_blank" rel="noopener noreferrer">Open whiteboard ↗</a>
               <a class="text-link" href="https://github.com/abhishek1025/Draw-Together" target="_blank" rel="noopener noreferrer">View source ↗</a>
             </div>
+            <small>The live app may take a moment to start. The recording is available immediately.</small>
+            <details class="engineering-note">
+              <summary>How sharing works <i data-lucide="chevron-down" aria-hidden="true"></i></summary>
+              <div class="note-content"><ol class="journal-sequence"><li>Local canvas draft</li><li>Shared board link</li><li>Live guest edits</li></ol><p>Drafts stay in the browser until someone chooses Share. The Express API saves the board in PostgreSQL. Guests open the invite link and join a WebSocket room for live updates. The current deployment keeps room presence on one server instance.</p></div>
+            </details>
+            <div class="case-links"><a href="draw.html">Read case study →</a><a href="#lab-draw" data-lab hidden>Try the board ↗</a></div>
           </div>
         </article>
-        <article class="index-preview" id="preview-camp" aria-labelledby="title-camp" hidden>
-          <figure class="camp-workflow">
-            <figcaption>From inspection to follow-up</figcaption>
-            <ol>
-              <li><i data-lucide="clipboard-list" aria-hidden="true"></i>Record findings</li>
-              <li><i data-lucide="clipboard-check" aria-hidden="true"></i>Review evidence</li>
-              <li><i data-lucide="wrench" aria-hidden="true"></i>Complete repairs</li>
-              <li><i data-lucide="list-checks" aria-hidden="true"></i>Verify follow-up</li>
-            </ol>
+      <article class="index-preview" id="preview-hub" aria-labelledby="title-hub">
+          <figure class="collaboration-preview">
+            <video controls playsinline preload="none" poster="assets/hub-question-preview.jpg" src="assets/developers-hub.webm" aria-label="Opening a JavaScript question and reading its answer"></video>
+            <button class="watch" hidden type="button"><i data-lucide="maximize" aria-hidden="true"></i> Watch demo</button>
+            <figcaption>Opening a JavaScript question and reading its answer</figcaption>
           </figure>
           <div class="project-brief">
-            <small>Field operations and reporting</small>
-            <h3 id="title-camp">Camp Inspection Management System</h3>
-            <p>I built a workflow for a Qatar-based security company to track inspection findings through repairs, follow-up and approval.</p>
+            <small>Community Q&amp;A</small>
+            <h3 id="title-hub">Developers Hub</h3>
+            <p class="stack">React · Node.js · Express · MongoDB</p>
+            <p>I built a community platform used by 100+ developers to ask questions, find peers and browse jobs. A scheduled import collected 300+ job listings.</p>
+            <ul class="project-highlights">
+                <li><strong>Voting.</strong> I used a MongoDB transaction to save a vote, update the vote count and adjust reputation points together.</li>
+                <li><strong>Feed ranking.</strong> I combined net votes with publication time so newer posts can surface alongside popular ones.</li>
+                <li><strong>Background processing.</strong> A job refreshes scores every minute, finishing one batch of 100 updates before fetching the next.</li>
+              </ul>
+            <div class="entry-actions"><a class="live-launch" href="https://developer-hub.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo ↗</a>
+                  <a href="https://github.com/abhishek1025/dev-hub" target="_blank" rel="noopener noreferrer">View source ↗</a></div>
+
+            <div class="case-links"><a href="hub.html">Read case study →</a></div>
+          </div>
+        </article>
+      <article class="index-preview" id="preview-auth" aria-labelledby="title-auth">
+          <figure class="access">
+            <figcaption>GET /api/Taxes</figcaption>
+            <ol class="journal-sequence"><li>JWT identity</li><li>TAX:READ policy</li><li>Permission lookup</li></ol>
+            <div><span>Read granted</span><code>200 OK</code></div>
+            <div><span>Read denied</span><code>403 Forbidden</code></div>
+          </figure>
+          <div class="project-brief">
+            <small>Resource permissions</small>
+            <h3 id="title-auth">Dynamic Authorization</h3>
+            <p class="stack">C# · ASP.NET Core · Dapper · SQL Server</p>
+            <p>I built an API that lets a user read a resource without automatically giving them permission to change or delete it.</p>
+            <ul class="project-highlights">
+                <li><strong>Access rules.</strong> Each protected endpoint declares the resource and operation it requires.</li>
+                <li><strong>Request checks.</strong> A shared ASP.NET Core handler reads the user ID from the JWT and checks permission for that resource and operation.</li>
+                <li><strong>Permission storage.</strong> A repository handles permission lookups, grants and revocations, keeping database logic out of endpoint handlers.</li>
+              </ul>
+            <div class="entry-actions"><a href="https://github.com/abhishek1025/dynamic-authorization-system/blob/main/Presentation/dynamic-authorization.api/Authorization/PermissionHandler.cs" target="_blank" rel="noopener noreferrer">View handler ↗</a></div>
+            <details class="engineering-note">
+              <summary>How the API checks access <i data-lucide="chevron-down" aria-hidden="true"></i></summary>
+              <div class="note-content"><p>An authenticated request to <code>GET /api/Taxes</code> requires <code>TAX:READ</code>. Updating the same resource requires <code>TAX:UPDATE</code>. Each action has a separate policy, so administrators can change access without rewriting the endpoint.</p></div>
+            </details>
+            <div class="case-links"><a href="auth.html">Read case study →</a><a href="#lab-auth" data-lab hidden>Test permissions ↗</a></div>
+          </div>
+        </article>
+    </section>
+
+    <section class="lab" id="lab" aria-labelledby="lab-title" hidden>
+      <div class="wrap">
+        <p class="eyebrow">03 / ENGINEERING LAB</p>
+        <h2 id="lab-title">Try it <em>yourself.</em></h2>
+        <div class="lab-nav" aria-label="Experiments">
+          <a href="#lab-draw">Whiteboard</a>
+          <a href="#lab-camp">Inspections</a>
+          <a href="#lab-movies">Film rankings</a>
+          <a href="#lab-auth">Permissions</a>
+          <a href="#lab-debug">Debug the System</a>
+        </div>
+        <div class="bench">
+          <article id="lab-draw" aria-labelledby="board-title">
+            <div class="bench-top"><h3 id="board-title">One board, two views</h3><span class="signal" id="sync">In sync</span></div>
+            <p>Draw in either view. Change the delivery delay to see how a stroke reaches the other side.</p>
+            <div class="boards">
+              <label>01 / You<canvas width="840" height="420" tabindex="0" aria-label="First drawing surface">Use Add shape below to send a drawing.</canvas></label>
+              <label>02 / Guest<canvas width="840" height="420" tabindex="0" aria-label="Second drawing surface">Use Add shape below to send a drawing.</canvas></label>
+            </div>
+            <div class="tools">
+              <button id="shape">Add shape</button><button id="undo">Undo</button><button id="clear">Clear</button>
+              <label>Delay <input id="latency" type="range" min="0" max="1000" value="100" step="50"> <output id="ms">100 ms</output></label>
+            </div>
+            <small>Local simulation of two guests. Use the arrow keys to move the pen and Space to start or stop drawing.</small>
+          </article>
+          <article id="lab-camp" hidden>
+            <div class="bench-top"><h3>Follow an inspection</h3><button data-reset>Reset</button></div>
+            <p>Move a sample inspection through each stage. Interrupt a save to see how a retry protects the record.</p>
+            <ol class="pipeline"><li>Findings</li><li>Review</li><li>Repairs</li><li>Follow-up</li><li>Approval</li></ol>
+            <div class="tools"><button class="primary" id="advance"></button><button id="drop">Interrupt save</button></div>
+            <p role="status"></p>
+          </article>
+          <article id="lab-movies" hidden>
+            <div class="bench-top"><h3>Rank the next film</h3><button data-reset>Reset</button></div>
+            <p>Pick films you like. Each shared genre adds one point per pick. Ties are sorted by title.</p>
+            <div class="tools" id="films"></div>
+            <ol id="ranking" aria-live="polite"></ol>
+            <small>This small genre model runs in your browser. The MovieLens coursework used viewer ratings and collaborative filtering.</small>
+          </article>
+          <article id="lab-auth" hidden>
+            <div class="bench-top"><h3>Who can change a record?</h3><button data-reset>Reset</button></div>
+            <p>Switch between example roles, then change a single grant to see how the API would respond.</p>
+            <div class="tools" id="roles"></div>
+            <div id="grants"></div>
+            <small>Illustrative permissions only. The real API checks each authenticated request on the server.</small>
+          </article>
+          <article id="lab-debug" hidden>
+            <div class="bench-top"><h3>Debug the System</h3><button data-reset>Restart</button></div>
+            <div id="score"></div>
+            <div id="challenge"></div>
+            <p role="status"></p>
+            <button class="primary" id="next" hidden>Next bug →</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="coursework-section" id="education" aria-labelledby="education-title">
+      <div class="wrap work-section">
+        <p class="eyebrow">04 / EDUCATION</p>
+        <h2 id="education-title">Education &amp; coursework</h2>
+        <div class="degrees">
+          <div>
+            <h3>Master of Information Technology</h3>
+            <p>RMIT University · Melbourne</p>
+            <small>July 2025 – July 2027 (expected)</small>
+          </div>
+          <div>
+            <h3>BSc (Hons) Computing</h3>
+            <p>London Metropolitan University<br>Studied at Islington College</p>
+            <small>December 2021 – December 2024 · Grade 79%</small>
+          </div>
+        </div>
+        <p class="study">At RMIT, I studied algorithms, recommender systems and machine learning.</p>
+        <h3 id="more-work">RMIT academic projects</h3>
+        <article class="index-preview" id="preview-outbreak" aria-labelledby="title-outbreak">
+          <figure class="outbreak-map">
+            <figcaption>Exposure through a contact network</figcaption>
+            <svg viewBox="0 0 400 176" role="img" aria-label="Illustrative network. Resident A is the source. Risk reaches B and C on day one, then D, E and F on day two.">
+              <g class="network-days"><text x="50" y="22">Day 0</text><text x="190" y="22">Day 1</text><text x="345" y="22">Day 2</text></g>
+              <g fill="none" stroke="#65796c" stroke-width="2">
+                <path d="M50 98 C115 98 120 61 190 61 M50 98 C115 98 120 137 190 137"/>
+                <path d="M190 61 C260 61 275 49 345 49 M190 61 C270 61 267 99 345 99 M190 137 C265 137 275 99 345 99 M190 137 C260 137 275 150 345 150"/>
+              </g>
+              <g class="risk-pulses" fill="none" stroke-linecap="round" aria-hidden="true">
+                <path class="risk-route" pathLength="100" d="M50 98 C115 98 120 61 190 61"/>
+                <path class="risk-route" pathLength="100" d="M50 98 C115 98 120 137 190 137"/>
+                <path class="risk-route next-wave" pathLength="100" d="M190 61 C260 61 275 49 345 49"/>
+                <path class="risk-route next-wave" pathLength="100" d="M190 61 C270 61 267 99 345 99"/>
+                <path class="risk-route next-wave" pathLength="100" d="M190 137 C265 137 275 99 345 99"/>
+                <path class="risk-route next-wave" pathLength="100" d="M190 137 C260 137 275 150 345 150"/>
+              </g>
+              <g class="network-residents">
+                <circle cx="50" cy="98" r="22" fill="none" stroke="#edaa82" stroke-dasharray="2 4"/>
+                <circle cx="50" cy="98" r="15" fill="#ffae73"/><text x="50" y="98">A</text>
+                <circle class="day-one" cx="190" cy="61" r="14"/><text x="190" y="61">B</text>
+                <circle class="day-one" cx="190" cy="137" r="14"/><text x="190" y="137">C</text>
+                <circle class="day-two" cx="345" cy="49" r="13"/><text x="345" y="49">D</text>
+                <circle class="day-two" cx="345" cy="99" r="13"/><text x="345" y="99">E</text>
+                <circle class="day-two" cx="345" cy="150" r="13"/><text x="345" y="150">F</text>
+              </g>
+            </svg>
+            <div class="dose-plan"><strong>Example allocation · 2 doses available</strong><p>One dose each. Choose the highest combined benefit.</p>
+              <ul aria-label="Illustrative treatment benefits"><li><b>B · 0.8</b> Selected</li><li><b>C · 0.6</b> Selected</li><li><b>E · 0.3</b> Deferred</li></ul></div>
+          </figure>
+          <div class="project-brief">
+            <small>Python · Algorithms · Semester 2</small>
+            <h3 id="title-outbreak">Graph-based outbreak simulator</h3>
+            <p>I modelled how infection risk spreads through a contact network and how to allocate a limited supply of antiviral doses.</p>
             <h4 class="project-note-title">Engineering highlights</h4>
             <ul class="project-highlights">
-              <li><strong>Workflow validation.</strong> Follow-up checks that the inspection is still at the expected stage.</li>
-              <li><strong>Atomic updates.</strong> One MongoDB transaction saves the findings and advances the inspection to approval.</li>
-              <li><strong>Failure testing.</strong> A forced save failure tests that rollback preserves the stage, comments and condition.</li>
+              <li><strong>Graph design.</strong> For a sparsely connected network, a list lets me visit only a resident’s contacts. A matrix requires scanning a whole row.</li>
+              <li><strong>Risk propagation.</strong> Dynamic programming updates daily risk from prior risks and contact weights.</li>
+              <li><strong>Treatment allocation.</strong> The planner maximises benefit within the dose budget, breaking ties with fewer doses.</li>
             </ul>
           </div>
         </article>
-        <article class="index-preview" id="preview-movies" aria-labelledby="title-movies" hidden>
+        <article class="index-preview" id="preview-movies" aria-labelledby="title-movies">
           <figure class="course-graphic ranking-chart">
             <figcaption><strong>Did personalisation improve the top 20 recommendations?</strong><small>Mean NDCG@20 · 10 viewers · Higher is better</small></figcaption>
             <div class="course-score"><label for="score-personalised">Personalised model</label><b>0.384</b><meter id="score-personalised" min="0" max="1" value=".384">0.384</meter></div>
             <div class="course-score"><label for="score-baseline">Movie-average baseline</label><b>0.041</b><meter id="score-baseline" min="0" max="1" value=".041">0.041</meter></div>
           </figure>
           <div class="project-brief">
-            <small>RMIT coursework · Recommender systems · Semester 3</small>
+            <small>Recommender systems · Semester 3</small>
             <h3 id="title-movies">MovieLens recommendation engine</h3>
             <p>I built a recommender that uses MovieLens ratings to rank unseen films for individual viewers.</p>
             <h4 class="project-note-title">Engineering highlights</h4>
             <ul class="project-highlights">
               <li><strong>Neighbourhood models.</strong> I compared similar viewers and tested whether genre improved item-based predictions.</li>
               <li><strong>Personalised ranking.</strong> Implicit alternating least squares ranks unseen films from patterns in high ratings.</li>
-              <li><strong>Evaluation.</strong> I held back ratings from 10 viewers and checked how high each model ranked the films they liked.</li>
+              <li><strong>Evaluation.</strong> I held back ratings from 10 viewers and checked how high each model ranked the films they liked. The small sample limits how far I can generalise the result.</li>
             </ul>
+            <div class="case-links"><a href="movies.html">Read case study →</a><a href="#lab-movies" data-lab hidden>Rank films ↗</a></div>
           </div>
         </article>
-        <article class="index-preview" id="preview-outbreak" aria-labelledby="title-outbreak" hidden>
-          <figure class="course-graphic"><svg viewBox="0 0 480 170" role="img" aria-label="Illustrative contact network. An outbreak spreads from one source to its neighbours, then reaches the next group."><path d="M70 85L220 35L400 25 M70 85L220 135L400 145 M220 35L400 85L220 135" fill="none" stroke="#bbc5b7" stroke-width="3"/><g fill="#375842"><circle cx="70" cy="85" r="12"/><g class="spread-first"><circle cx="220" cy="35" r="12"/><circle cx="220" cy="135" r="12"/></g><g class="spread-next"><circle cx="400" cy="25" r="12"/><circle cx="400" cy="85" r="12"/><circle cx="400" cy="145" r="12"/></g></g></svg><figcaption>Example of transmission across a contact network</figcaption></figure>
+        <article class="index-preview" id="preview-cells" aria-labelledby="title-cells">
+          <figure class="cell-pair"><figcaption>Test predictions</figcaption><div><img src="assets/cell-example-13509.png" width="40" height="40" alt="Epithelial cell"><span>Epithelial → epithelial</span></div><div><img src="assets/cell-example-13506.png" width="40" height="40" alt="Cell labelled other"><span>Other → fibroblast</span></div></figure>
           <div class="project-brief">
-            <small>RMIT coursework · Algorithms · Semester 2</small>
-            <h3 id="title-outbreak">Graph-based outbreak simulator</h3>
-            <p>I modelled how infection risk spreads through a contact network and how to allocate a limited supply of antiviral doses.</p>
-            <h4 class="project-note-title">Engineering highlights</h4>
+            <small>Machine learning · Semester 3</small>
+            <h3 id="title-cells">Colon tissue image classification</h3>
+            <p>I trained classifiers to identify cell types in microscope images of colon tissue.</p>
             <ul class="project-highlights">
-              <li><strong>Graph design.</strong> I compared neighbour lookups using an adjacency list and a matrix.</li>
-              <li><strong>Risk propagation.</strong> Dynamic programming updates daily risk from prior risks and contact weights.</li>
-              <li><strong>Treatment allocation.</strong> The planner maximises benefit within the dose budget, breaking ties with fewer doses.</li>
-            </ul>
-          </div>
-        </article>
-      </div>
-
-      <section id="more-work" aria-labelledby="more-work-title">
-        <h3 id="more-work-title">More work</h3>
-        <div class="more-list">
-          <article class="more-row" id="preview-hub" aria-labelledby="choose-hub">
-            <div class="row-visual"><div class="index-media"><video class="brief-shot hub-recording" loop muted playsinline preload="none" poster="assets/hub-question-preview.jpg" aria-label="Developers Hub: opening a JavaScript logging question and reading its published answer"><source src="assets/developers-hub.webm" type="video/webm"></video><button class="clip-toggle" type="button" aria-label="Play preview">Play</button></div></div>
-            <h4 id="choose-hub">Developers Hub</h4>
-            <p class="card-intro">A Q&amp;A community where Nepali developers ask technical questions and share answers.</p>
-            <div class="more-actions"><a href="https://developer-hub.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo ↗</a>
-                  <a href="https://github.com/abhishek1025/dev-hub" target="_blank" rel="noopener noreferrer">View source ↗</a><button class="more-details" type="button" aria-haspopup="dialog" aria-label="Details about Developers Hub">Details</button></div>
-            <template>
-              <small>React · Node.js · MongoDB</small>
-              <h3 class="project-note-title">Engineering highlights</h3>
-              <ul class="project-highlights">
-                <li><strong>Voting.</strong> I used a MongoDB transaction to save a vote, update the vote count and adjust reputation points together.</li>
-                <li><strong>Feed ranking.</strong> I combined net votes with publication time so newer posts can surface alongside popular ones.</li>
-                <li><strong>Background processing.</strong> A job refreshes scores every minute, finishing one batch of 100 updates before fetching the next.</li>
-              </ul>
-            </template>
-          </article>
-          <article class="more-row" id="preview-auth" aria-labelledby="choose-auth">
-            <div class="row-visual"><figure class="permission-preview">
-            <figcaption>Read permission</figcaption>
-            <div><span>Granted</span><code>200</code></div>
-            <div><span>Missing</span><code>403</code></div>
-          </figure></div>
-            <h4 id="choose-auth">Dynamic Authorization</h4>
-            <p class="card-intro">An ASP.NET Core API that checks which actions a user can take on a resource.</p>
-            <div class="more-actions"><a href="https://github.com/abhishek1025/dynamic-authorization-system/blob/main/Presentation/dynamic-authorization.api/Authorization/PermissionHandler.cs" target="_blank" rel="noopener noreferrer">View handler ↗</a><button class="more-details" type="button" aria-haspopup="dialog" aria-label="Details about Dynamic Authorization">Details</button></div>
-            <template>
-              <small>C# · .NET 8 · SQL Server</small>
-              <h3 class="project-note-title">Engineering highlights</h3>
-              <ul class="project-highlights">
-                <li><strong>Access rules.</strong> Each protected endpoint declares the resource and operation it requires.</li>
-                <li><strong>Request checks.</strong> A shared ASP.NET Core handler reads the user ID from the JWT and checks permission for that resource and operation.</li>
-                <li><strong>Permission storage.</strong> A repository handles permission lookups, grants and revocations, keeping database logic out of endpoint handlers.</li>
-              </ul>
-            </template>
-          </article>
-          <article class="more-row" id="preview-cells" aria-labelledby="choose-cells">
-            <div class="row-visual"><figure class="cell-pair"><figcaption>Test predictions</figcaption><div><img src="assets/cell-example-13509.png" width="40" height="40" alt="Epithelial cell"><span>Epithelial → epithelial</span></div><div><img src="assets/cell-example-13506.png" width="40" height="40" alt="Cell labelled other"><span>Other → fibroblast</span></div></figure></div>
-            <small class="course-label">RMIT coursework</small><h4 id="choose-cells">Colon tissue image classification</h4>
-            <p class="card-intro">Image classifiers that identify cell types in microscope images of colon tissue.</p>
-            <div class="more-actions"><button class="more-details" type="button" aria-haspopup="dialog" aria-label="Details about Colon tissue image classification">Details</button></div>
-            <template>
-              <small>Semester 3</small>
-              <h3 class="project-note-title">Engineering highlights</h3>
-              <ul class="project-highlights">
                 <li><strong>Model comparison.</strong> I compared logistic regression, support vector machines and convolutional neural networks on microscope images.</li>
                 <li><strong>Patient-level evaluation.</strong> I kept each patient’s images in one split so the test measured performance on unseen patients.</li>
                 <li><strong>Error analysis.</strong> The cell-type classifier reached 0.639 macro F1 but identified only 45% of cells labelled “other”.</li>
               </ul>
-            </template>
-          </article>
-          <article class="more-row" id="preview-yatri" aria-labelledby="choose-yatri">
-            <div class="row-visual"><div class="index-media"><video class="search-preview" loop muted playsinline preload="none" poster="assets/yatri-result-preview.jpg" aria-label="Searching Yatri Blogs for Himalayas"><source src="assets/yatri-search.webm" type="video/webm"></video><button class="clip-toggle" type="button" aria-label="Play preview">Play</button></div></div>
-            <h4 id="choose-yatri">Yatri Blogs</h4>
-            <p class="card-intro">A travel article feed that filters titles as readers type.</p>
-            <div class="more-actions"><a href="https://yatri-frontend-task.vercel.app/" target="_blank" rel="noopener noreferrer">Live demo ↗</a>
-                  <a href="https://github.com/abhishek1025/yatri-frontend-task" target="_blank" rel="noopener noreferrer">View source ↗</a><button class="more-details" type="button" aria-haspopup="dialog" aria-label="Details about Yatri Blogs">Details</button></div>
-            <template>
-              <small>Next.js · TypeScript</small>
-              <h3 class="project-note-title">Engineering highlights</h3>
-              <ul class="project-highlights">
-                <li><strong>Search.</strong> I debounced the case-insensitive title filter so the feed updates when the reader pauses typing.</li>
-                <li><strong>Navigation.</strong> I paginated the feed and used dynamic Next.js routes to give each article its own page.</li>
-                <li><strong>Interface states.</strong> The feed distinguishes loading, an empty result and a failed request so readers know whether to wait or change their search.</li>
-              </ul>
-            </template>
-          </article>
-        </div>
-      </section>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <section class="about-section" id="about" aria-labelledby="about-title"><div class="wrap about-layout"><div><p class="eyebrow">ABOUT</p><h2 id="about-title">Curiosity is<br>the starting point.</h2><p class="about-intro">I'm Abhishek, a software developer looking for my next opportunity to learn, contribute, and build with a team in Melbourne.</p><p>My projects span real-time collaboration, field inspections, and publishing. I enjoy building the interface, API, and data model together.</p><a class="text-link" href="https://www.linkedin.com/in/mrabhishekshrestha" target="_blank" rel="noopener noreferrer">Find me on LinkedIn <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div><div class="skills"><div class="skill-row"><i data-lucide="panels-top-left" aria-hidden="true"></i><div><h3>The interface</h3><p>React, Next.js, TypeScript, JavaScript,<br>HTML, CSS, Tailwind CSS</p></div></div><div class="skill-row"><i data-lucide="braces" aria-hidden="true"></i><div><h3>The application</h3><p>Python, Node.js, Express, C#, ASP.NET Core,<br>REST APIs, JWT, SignalR</p></div></div><div class="skill-row"><i data-lucide="database" aria-hidden="true"></i><div><h3>The foundation</h3><p>MongoDB, PostgreSQL, SQL Server,<br>Dapper, Git, GitHub, Swagger</p></div></div></div></div></section>
+    <section class="about-section" id="about" aria-labelledby="about-title">
+      <div class="wrap about-layout">
+        <div>
+          <p class="eyebrow">05 / ABOUT ME</p>
+          <h2 id="about-title">I like building<br>with people.</h2>
+          <p class="about-intro">At Islington, I spent my time both writing JavaScript and teaching it to other students. I like the moment when a confusing idea starts to make sense on a whiteboard.</p>
+          <p>One of my favourite problems came up while building Draw Together. If I undo a shape I moved, what happens to the label someone else just added?</p>
+          <p>I’m studying for my Master of Information Technology at RMIT in Melbourne and looking for an internship or junior developer role.</p>
+          <a class="text-link" href="https://www.linkedin.com/in/mrabhishekshrestha" target="_blank" rel="noopener noreferrer">Find me on LinkedIn ↗</a>
+        </div>
+        <div class="skills">
+          <h3 class="eyebrow">TECHNICAL SKILLS</h3>
+          <a class="text-link" href="#lab-debug" data-lab hidden>Play Debug the System ↗</a>
+          <div class="skill-row"><i data-lucide="panels-top-left" aria-hidden="true"></i><div><h4>Frontend</h4><p>React, Next.js, TypeScript, JavaScript, HTML, CSS, Tailwind CSS</p></div></div>
+          <div class="skill-row"><i data-lucide="braces" aria-hidden="true"></i><div><h4>Backend</h4><p>Node.js, Express, C#, ASP.NET Core, REST APIs</p></div></div>
+          <div class="skill-row"><i data-lucide="database" aria-hidden="true"></i><div><h4>Databases</h4><p>MongoDB, PostgreSQL, MySQL, SQL Server, Dapper</p></div></div>
+          <div class="skill-row"><i data-lucide="radio" aria-hidden="true"></i><div><h4>Real-time systems</h4><p>WebSockets, SignalR</p></div></div>
+          <div class="skill-row"><i data-lucide="chart-line" aria-hidden="true"></i><div><h4>Data and algorithms</h4><p>Python, graph algorithms, recommender systems</p></div></div>
+          <div class="skill-row"><i data-lucide="test-tube" aria-hidden="true"></i><div><h4>Testing and tools</h4><p>Node.js test runner, JUnit, Git, Docker, Swagger</p></div></div>
+        </div>
+      </div>
+    </section>
 
-    <section class="contact-section" id="contact" aria-labelledby="contact-title"><div class="wrap"><div class="contact-top"><p class="eyebrow">CONTACT</p><span>INTERNSHIPS &amp; JUNIOR OPPORTUNITIES</span></div><div class="contact-heading"><h2 id="contact-title">Let's build<br>something <em>good.</em></h2><a class="contact-arrow" href="mailto:abhishekshrestha1025@gmail.com" aria-label="Email Abhishek"><i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div><div class="contact-bottom"><div><p>Have a role or a project in mind? I'd love to hear about it.</p><div class="email-line"><a href="mailto:abhishekshrestha1025@gmail.com">abhishekshrestha1025@gmail.com</a><button class="copy-email icon-button" aria-label="Copy email address" title="Copy email address"><i data-lucide="copy" aria-hidden="true"></i></button></div></div><div class="social-links"><a href="https://github.com/abhishek1025" target="_blank" rel="noopener noreferrer">GitHub <i data-lucide="arrow-up-right" aria-hidden="true"></i></a><a href="https://www.linkedin.com/in/mrabhishekshrestha" target="_blank" rel="noopener noreferrer">LinkedIn <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></div></section>
+    <section class="contact-section" id="contact" aria-labelledby="contact-title"><div class="wrap"><div class="contact-top"><p class="eyebrow">06 / CONTACT</p><span>INTERNSHIPS &amp; JUNIOR OPPORTUNITIES</span></div><div class="contact-heading"><h2 id="contact-title">Let's build<br>something <em>good.</em></h2><a class="contact-arrow" href="mailto:abhishekshrestha1025@gmail.com" aria-label="Email Abhishek"><i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div><div class="contact-bottom"><div><p>Have a role or a project in mind? I'd love to hear about it.</p><div class="email-line"><a href="mailto:abhishekshrestha1025@gmail.com">abhishekshrestha1025@gmail.com</a><button class="copy-email icon-button" aria-label="Copy email address" title="Copy email address"><i data-lucide="copy" aria-hidden="true"></i></button></div></div><div class="social-links"><a href="https://github.com/abhishek1025" target="_blank" rel="noopener noreferrer">GitHub <i data-lucide="arrow-up-right" aria-hidden="true"></i></a><a href="https://www.linkedin.com/in/mrabhishekshrestha" target="_blank" rel="noopener noreferrer">LinkedIn <i data-lucide="arrow-up-right" aria-hidden="true"></i></a></div></div></div></section>
   </main>
   <footer class="site-footer wrap"><span>&copy; <span id="year">2026</span> Abhishek Shrestha</span><a href="#home">Back to top <i data-lucide="arrow-up" aria-hidden="true"></i></a></footer>
-  <dialog id="project-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><span class="eyebrow">PROJECT NOTES</span><button class="icon-button dialog-close" aria-label="Close project details" title="Close project details"><i data-lucide="x" aria-hidden="true"></i></button></div><div id="dialog-content"></div></dialog>
   <div class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

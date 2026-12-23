@@ -1,0 +1,36 @@
+{
+  "order": 5,
+  "title": "MovieLens",
+  "category": "RMIT coursework · Recommender systems",
+  "description": "Would a personalised list put films a viewer liked closer to the top than a list based on average ratings?",
+  "stack": "Collaborative filtering · Implicit ALS · NDCG@20",
+  "links": [
+    {
+      "href": "/#lab-movies",
+      "label": "Try the demo ↗"
+    }
+  ],
+  "flow": [
+    "Hold back ratings for ten viewers",
+    "Rank unseen films for each viewer",
+    "Compare the first twenty results with a baseline"
+  ],
+  "sections": [
+    {
+      "heading": "What counts as a good list?",
+      "body": "A rating prediction can look accurate while a viewer’s favourite film sits far down the list. I evaluated the first twenty recommendations using NDCG@20, which gives more credit when relevant films appear near the top."
+    },
+    {
+      "heading": "Building the comparison",
+      "body": "I compared neighbourhood methods and explored the effect of genre information. For the ranking experiment, I held out 20% of each selected viewer’s ratings for testing and used 20% of the remainder for validation. Ratings of four or five counted as relevant. I compared implicit alternating least squares with a baseline that ranks films by average rating."
+    },
+    {
+      "heading": "Reading the result",
+      "body": "Across the ten held-out viewers, the personalised model reached a mean NDCG@20 of 0.384. The movie-average baseline scored 0.041. The personalised ranking did better on this sample. Ten viewers are too few to establish how well it would work across the whole audience. Mean average precision at 20 was 0.217 for the personalised model and 0.005 for the baseline."
+    },
+    {
+      "heading": "An inspectable example",
+      "body": "The lab uses a small hand-labelled film catalogue. Each matching genre adds one point, so you can trace exactly why a title moved. The coursework results above come from the ratings experiment, separate from this demonstration."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "icon": "braces",
+    "title": "Software Developer Intern",
+    "org": "Protozoa Host Pvt. Ltd.",
+    "dates": "Jun 2023 – Oct 2023",
+    "body": "I built menu management and an admin dashboard for a point-of-sale system. On a healthcare project, I worked in a team of six developers on patient registration, appointment scheduling and live updates.",
+    "value": "12+",
+    "detail": "REST APIs built with Express and MongoDB"
+  },
+  {
+    "icon": "presentation",
+    "title": "Senior Club Coordinator",
+    "org": "Islington Web Development Club",
+    "dates": "Jan 2023 – May 2024",
+    "body": "I taught JavaScript, TypeScript and React in peer workshops. I worked with eight committee members to run 5+ hackathons and website recreation contests, handling logistics and troubleshooting during events.",
+    "value": "100+",
+    "detail": "students reached across 10+ hands-on workshops"
+  }
+]

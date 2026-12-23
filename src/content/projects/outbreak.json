@@ -1,0 +1,36 @@
+{
+  "order": 6,
+  "title": "Graph-based outbreak simulator",
+  "category": "RMIT coursework · Algorithms and analysis",
+  "description": "How does the way you store a network change the cost of exploring it? I investigated that question in a simulated city.",
+  "stack": "Python · Graph representations · Dynamic programming",
+  "links": [
+    {
+      "href": "/#education",
+      "label": "All coursework →"
+    }
+  ],
+  "flow": [
+    "Represent a fictional city as a graph",
+    "Compare the cost of finding contacts",
+    "Check decisions against a fixed budget"
+  ],
+  "sections": [
+    {
+      "heading": "One city, two representations",
+      "body": "I implemented an adjacency matrix and compared it with the supplied adjacency list. Each resident has a vertex and each contact has a weighted edge. Keeping the same graph interface let me compare the storage choices without changing what the simulation asked for."
+    },
+    {
+      "heading": "The cost of a lookup",
+      "body": "A matrix can check a particular pair directly, but listing a resident’s neighbours means scanning a full row. The list visits only the stored contacts. In a city where each person knows a small fraction of the population, that difference matters every time the simulation revisits the network."
+    },
+    {
+      "heading": "Tracking changes over time",
+      "body": "The project also compared simulated outcomes with a dynamic programming approach. The illustration uses six fictional residents to show how several paths can reach the same person. It is a small example for explaining the graph, not a forecast."
+    },
+    {
+      "heading": "Making a constrained choice",
+      "body": "The final task was a budgeted allocation problem. In the illustrated example, B and C together score 1.4 and use both available units. I used the combined benefit to compare valid choices and preferred fewer units when totals matched. The scores are illustrative coursework inputs."
+    }
+  ]
+}

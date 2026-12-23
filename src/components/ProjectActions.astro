@@ -1,0 +1,23 @@
+---
+import { getEntry } from 'astro:content';
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const project = await getEntry('projects', id);
+if (!project) throw new Error('Missing case study: ' + id);
+const links = project.data.links.filter((link) => link.href.startsWith('https://'));
+---
+
+<div class="entry-actions">
+  {links.map(({ label, href }, index) => (
+    <a
+      class:list={{ 'live-launch': links.length > 1 && index === 0, 'text-link': index > 0 }}
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {label}
+    </a>
+  ))}
+</div>

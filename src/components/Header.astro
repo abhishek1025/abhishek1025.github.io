@@ -1,0 +1,38 @@
+---
+interface Props {
+  project?: string;
+}
+const { project } = Astro.props;
+---
+
+<header class:list={['site-header', { 'case-header': project }]}>
+  <a href={project ? '/' : '#home'} class="wordmark" aria-label="Abhishek Shrestha, home">
+    as<span>.</span>
+  </a>
+  <button class="theme" hidden aria-label="Dark mode" aria-pressed="false">
+    ◐
+  </button>
+  {project ? (
+    <a class="back" href={`/#preview-${project}`}>
+      ← Back to portfolio
+    </a>
+  ) : (
+    <>
+      <button class="menu" hidden aria-controls="navigation" aria-expanded="false">
+        Menu <i data-lucide="menu" aria-hidden="true"></i>
+      </button>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="#work">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#lab" data-lab>
+          Lab
+        </a>
+        <a href="#education">Education</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="nav-contact">
+          Contact <i data-lucide="arrow-up-right" aria-hidden="true"></i>
+        </a>
+      </nav>
+    </>
+  )}
+</header>

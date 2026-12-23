@@ -1,0 +1,40 @@
+{
+  "order": 3,
+  "title": "Developers Hub",
+  "category": "Community Q&A",
+  "description": "How can a new question get noticed while useful older answers stay easy to find?",
+  "stack": "React · Express · Node.js · MongoDB",
+  "links": [
+    {
+      "href": "https://developer-hub.vercel.app/",
+      "label": "Live demo ↗"
+    },
+    {
+      "href": "https://github.com/abhishek1025/dev-hub",
+      "label": "View source ↗"
+    }
+  ],
+  "flow": [
+    "A developer votes on a post",
+    "MongoDB updates the vote, total and reputation",
+    "A background job refreshes the feed order"
+  ],
+  "sections": [
+    {
+      "heading": "A feed for Nepali developers",
+      "body": "I built a platform used by 100+ developers to post questions, compare answers and find peers. A daily job imported 300+ listings from external APIs. A feed sorted only by votes favours posts that have already had time to collect them. A strictly chronological feed quickly buries useful discussions."
+    },
+    {
+      "heading": "Keeping a vote consistent",
+      "body": "A vote affects three pieces of data. I put the individual vote, the post total and the author’s reputation change in one transaction. A failed write cannot leave reputation out of step with the vote."
+    },
+    {
+      "heading": "Refreshing the order",
+      "body": "I combined net votes with publication time and moved score refreshes to a background job. Each minute, the job processes groups of 100 updates, finishing a group before retrieving the next."
+    },
+    {
+      "heading": "What the reader sees",
+      "body": "The vote and reputation belong together immediately. The position in the feed can wait for a refresh. Separating those requirements keeps the ranking calculation out of the voting request, at the cost of a short delay before a post moves."
+    }
+  ]
+}

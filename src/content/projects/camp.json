@@ -1,0 +1,36 @@
+{
+  "order": 1,
+  "title": "Camp Inspection",
+  "category": "Field operations · Qatar",
+  "description": "An inspector taps Save. The connection drops. How can they tell whether to submit again?",
+  "stack": "React · Express · Node.js · MongoDB",
+  "links": [
+    {
+      "href": "/#lab-camp",
+      "label": "Try the demo ↗"
+    }
+  ],
+  "flow": [
+    "Inspector submits findings with a stable key",
+    "API checks the inspector and submission key",
+    "MongoDB saves related changes together"
+  ],
+  "sections": [
+    {
+      "heading": "The field problem",
+      "body": "I built an inspection workflow for a security company in Qatar. Inspectors attach evidence, maintenance staff complete repairs and reviewers verify the result. Losing a confirmation can leave an inspector unsure whether a report exists. A second copy would leave reviewers with two records for the same visit."
+    },
+    {
+      "heading": "Making a retry safe",
+      "body": "I tied each submission key to the user who sent it. A retry uses the original key, so the server can find an existing inspection. A unique index enforces that rule even when requests arrive close together."
+    },
+    {
+      "heading": "Two records, one decision",
+      "body": "A follow-up changes the original inspection and creates a second record. I check that the original is still at the expected stage and save both changes in a transaction. If either write fails, the stage and evidence must still agree."
+    },
+    {
+      "heading": "What I tested",
+      "body": "I forced the follow-up save to fail and checked the original stage, condition and comments after rollback. I also tested a stale workflow stage. These tests cover different failure points, before a write and during it."
+    }
+  ]
+}
