@@ -1,0 +1,27 @@
+---
+// Selected Lucide paths. Licence in public/assets/lucide-LICENSE.
+import icons from '../data/icons.json';
+interface Props {
+  name: string;
+}
+const paths = icons[Astro.props.name as keyof typeof icons];
+if (!paths) throw Error('Unknown icon ' + Astro.props.name);
+---
+
+<svg
+  class="lucide"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
+  {paths.map(([tag, attrs]) => {
+    const Shape = tag as 'path' | 'rect' | 'circle' | 'line';
+    return <Shape {...(attrs as Record<string, string>)} />;
+  })}
+</svg>

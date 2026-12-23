@@ -32,5 +32,9 @@
       "heading": "Making a constrained choice",
       "body": "The final task was a budgeted allocation problem. In the illustrated example, B and C together score 1.4 and use both available units. I used the combined benefit to compare valid choices and preferred fewer units when totals matched. The scores are illustrative coursework inputs."
     }
-  ]
+  ],
+  "course": {
+    "category": "Python · Algorithms · Semester 2",
+    "summary": "One network, two ways to store it. I compared how much work each takes to find a resident’s contacts."
+  }
 }

@@ -1,4 +1,8 @@
 ---
+import { getEntry } from 'astro:content';
+const [movies, outbreak, cells] = await Promise.all(
+  ['movies', 'outbreak', 'cells'].map(async (id) => (await getEntry('projects', id))!.data),
+);
 import Elevation from './Elevation';
 ---
 
@@ -14,7 +18,7 @@ import Elevation from './Elevation';
     <ol class="degree-path" aria-label="Degrees">
       <li>
         <span>
-          Jul 2025 – Jul 2027 (expected) <em>GPA 3.5/4</em>
+          Jul 2025 – Jun 2027 (expected) <em>GPA 3.5/4</em>
         </span>
         <h3>Master of Information Technology</h3>
         <p>RMIT University · Melbourne</p>
@@ -44,12 +48,9 @@ import Elevation from './Elevation';
           ))}
         </svg>
         <div>
-          <small>Python · Algorithms · Semester 2</small>
-          <h4>Graph-based outbreak simulator</h4>
-          <p>
-            One network, two ways to store it. I compared how much work each takes to find a resident’s
-            contacts.
-          </p>
+          <small>{outbreak.course!.category}</small>
+          <h4>{outbreak.title}</h4>
+          <p>{outbreak.course!.summary}</p>
         </div>
         <span>Read case study →</span>
       </a>
@@ -58,12 +59,9 @@ import Elevation from './Elevation';
           <path d="M3 34H47M7 30V17H14V30ZM21 30V5H28V30ZM35 30V12H42V30Z" fill="var(--wash)" />
         </svg>
         <div>
-          <small>Recommender systems · Semester 3</small>
-          <h4>MovieLens recommendation engine</h4>
-          <p>
-            Across 10 test viewers, personalised rankings scored 0.384 against 0.041 for a movie-average
-            baseline on NDCG@20.
-          </p>
+          <small>{movies.course!.category}</small>
+          <h4>{movies.title}</h4>
+          <p>{movies.course!.summary}</p>
         </div>
         <span>Read case study →</span>
       </a>
@@ -73,12 +71,9 @@ import Elevation from './Elevation';
           <circle cx="24" cy="20" r="7" fill="var(--wash)" />
         </svg>
         <div>
-          <small>Machine learning · Semester 3</small>
-          <h4>Colon tissue image classification</h4>
-          <p>
-            The classifier scored 0.639 macro F1. Looking at individual classes revealed which cells it
-            struggled to recognise.
-          </p>
+          <small>{cells.course!.category}</small>
+          <h4>{cells.title}</h4>
+          <p>{cells.course!.summary}</p>
         </div>
         <span>Read case study →</span>
       </a>

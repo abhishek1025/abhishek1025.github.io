@@ -1,0 +1,21 @@
+---
+import Site from '../layouts/Site.astro';
+import Elevation from '../components/Elevation';
+---
+
+<Site
+  project="404"
+  title="Page not found | Abhishek Shrestha"
+  description="Return to Abhishek’s portfolio."
+>
+  <section class="wrap case-intro">
+    <p class="eyebrow">404 / Page not found</p>
+    <div class="elevation-heading">
+      <h1>This page has moved or is missing.</h1>
+      <Elevation kind="bridge" />
+    </div>
+    <a class="text-link" href="/#work">
+      Explore projects →
+    </a>
+  </section>
+</Site>

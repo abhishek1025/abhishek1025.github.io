@@ -11,14 +11,14 @@
     }
   ],
   "flow": [
-    "Inspector submits findings with a stable key",
-    "API checks the inspector and submission key",
-    "MongoDB saves related changes together"
+    "Send findings with a stable submission key.",
+    "Check the inspector and key before writing.",
+    "Enforce uniqueness per inspector and commit related changes together."
   ],
   "sections": [
     {
       "heading": "The field problem",
-      "body": "I built an inspection workflow for a security company in Qatar. Inspectors attach evidence, maintenance staff complete repairs and reviewers verify the result. Losing a confirmation can leave an inspector unsure whether a report exists. A second copy would leave reviewers with two records for the same visit."
+      "body": "I built an inspection workflow for Al Sraiya Security Service in Qatar as a freelance project. Inspectors attach evidence, maintenance staff complete repairs and reviewers verify the result. Losing a confirmation can leave an inspector unsure whether a report exists. A second copy would leave reviewers with two records for the same visit."
     },
     {
       "heading": "Making a retry safe",
@@ -30,7 +30,20 @@
     },
     {
       "heading": "What I tested",
-      "body": "I forced the follow-up save to fail and checked the original stage, condition and comments after rollback. I also tested a stale workflow stage. These tests cover different failure points, before a write and during it."
+      "body": "Seven automated checks passed across the recovery and workflow test suites. I forced the follow-up save to fail and checked the original stage, condition and comments after rollback. I also tested a stale workflow stage. These tests cover different failure points, before a write and during it."
     }
-  ]
+  ],
+  "preview": {
+    "category": "Freelance · Qatar",
+    "figure": "Site plan",
+    "summary": "I built a field inspection workflow for Al Sraiya Security Service. A retry reuses the same submission key to prevent duplicate reports."
+  },
+  "architecture": {
+    "nodes": [
+      "React form",
+      "Express API",
+      "MongoDB"
+    ],
+    "reply": "Return the saved inspection"
+  }
 }

@@ -1,0 +1,82 @@
+---
+interface Props {
+  nodes: string[];
+  reply: string;
+}
+const { nodes, reply } = Astro.props;
+---
+
+<figure class="diagram">
+  <figcaption>System architecture</figcaption>
+  <svg viewBox="0 0 460 184" role="img" aria-label={nodes.join(' to ') + '. ' + reply}>
+    <g
+      stroke="currentColor"
+      fill="none"
+      stroke-linejoin="round"
+      stroke-linecap="round"
+      stroke-width="1.6"
+    >
+      <path opacity=".45" stroke-dasharray="5 5" d="M10 54H450M70 12V90M230 12V90M390 12V90" />
+      <path d="M112 54H187l-7-5m7 5-7 5M272 54H347l-7-5m7 5-7 5" />
+      {nodes.map((node, i) => (
+        <g transform={'translate(' + (70 + i * 160) + ' 54)'}>
+          {['MongoDB', 'PostgreSQL', 'SQL Server'].includes(node) ? (
+            <g fill="var(--wash)">
+              <path d="M-29-20v40a29 10 0 0 0 58 0v-40Z" />
+              <ellipse cy="-20" rx="29" ry="10" />
+              <path fill="none" d="M-29-7a29 10 0 0 0 58 0M-29 7a29 10 0 0 0 58 0" />
+            </g>
+          ) : i === 0 ? (
+            <g fill="var(--paper)">
+              <rect x="-32" y="-24" width="64" height="46" rx="3" />
+              <path d="M-32-13H32M-25-19h2m5 0h2m5 0h2M-22-4H9M-22 4H0M-22 12H5M0 22v7m-14 0h28" />
+              <path fill="currentColor" d="M12 4l4 14 3-6 7-1Z" />
+            </g>
+          ) : (
+            <g fill="var(--wash)">
+              {[-15, 0, 15].map((y) => (
+                <g transform={'translate(0 ' + y + ')'}>
+                  <path d="M-30 0L0-15 30 0V7L0 22-30 7ZM-30 0L0 15 30 0M0 15v7M8 14l3-1.5" />
+                </g>
+              ))}
+            </g>
+          )}
+          <text y="60">{node}</text>
+        </g>
+      ))}
+      <path stroke-dasharray="4 4" d="M390 128v27H70v-27" />
+      <path d="M64 135l6-7 6 7" />
+      <rect x="88" y="140" width="284" height="30" stroke="none" fill="var(--paper)" />
+      <text x="230" y="160">
+        {reply}
+      </text>
+    </g>
+  </svg>
+</figure>
+<style>
+  .diagram {
+    margin: 28px 0 0;
+    color: var(--accent);
+  }
+  .diagram figcaption {
+    font: 400 1.8rem var(--display);
+    letter-spacing: -0.03em;
+    margin-bottom: 12px;
+    color: var(--ink);
+  }
+  .diagram svg {
+    display: block;
+    width: 100%;
+    background-image:
+      linear-gradient(var(--rule) 1px, transparent 1px),
+      linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+    background-size: 24px 24px;
+    border-top: 1px solid var(--line);
+  }
+  .diagram text {
+    text-anchor: middle;
+    font: 500 16px var(--sans);
+    stroke: none;
+    fill: currentColor;
+  }
+</style>

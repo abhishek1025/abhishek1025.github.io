@@ -6,6 +6,10 @@
   "stack": "Next.js · TypeScript · Canvas · WebSockets · PostgreSQL",
   "links": [
     {
+      "label": "Watch recording ↓",
+      "href": "#recording"
+    },
+    {
       "href": "/#lab-draw",
       "label": "Try the demo ↗"
     },
@@ -19,9 +23,9 @@
     }
   ],
   "flow": [
-    "Canvas stores the local draft",
-    "Express saves a shared board in PostgreSQL",
-    "A WebSocket room distributes guest edits"
+    "Send a batch of edits for the shared board.",
+    "Validate the batch and save it through Prisma.",
+    "After commit, the server broadcasts the changes to the room."
   ],
   "sections": [
     {
@@ -40,5 +44,23 @@
       "heading": "A deployment trade-off",
       "body": "The current deployment keeps live rooms and presence on one instance. Scaling across instances would require a way to coordinate messages between them. The embedded recording shows two guest sessions, while the lab demonstrates message delay locally."
     }
-  ]
+  ],
+  "preview": {
+    "category": "Collaborative whiteboard",
+    "figure": "Studio",
+    "summary": "I built a shared canvas that checks for another person’s edits before applying Undo.",
+    "recording": {
+      "file": "draw-together-demo.mp4",
+      "poster": "draw-together.jpg",
+      "caption": "Two guests edit the same board in separate sessions."
+    }
+  },
+  "architecture": {
+    "nodes": [
+      "Canvas",
+      "WebSocket server",
+      "PostgreSQL"
+    ],
+    "reply": "Broadcast confirmed edits"
+  }
 }

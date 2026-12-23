@@ -32,5 +32,9 @@
       "heading": "What the result supports",
       "body": "This was a coursework comparison on a single patient split. The test set had no patients in common with training, but I did not evaluate the model on images from an independent hospital. The results do not establish clinical performance."
     }
-  ]
+  ],
+  "course": {
+    "category": "Machine learning · Semester 3",
+    "summary": "The classifier scored 0.639 macro F1. Looking at individual classes revealed which cells it struggled to recognise."
+  }
 }

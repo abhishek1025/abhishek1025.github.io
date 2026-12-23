@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import Elevation from './Elevation';
 import roles from '../data/experience.json';
 ---
@@ -11,12 +12,28 @@ import roles from '../data/experience.json';
     </h2>
     <Elevation kind="tower" />
   </div>
+  <article class="commission">
+    <div>
+      <p class="eyebrow">Freelance · Qatar</p>
+      <h3>Al Sraiya Security Service</h3>
+    </div>
+    <p>
+      I built a tool for inspectors to record findings, pass repairs to maintenance staff and check the
+      work before sign-off.
+    </p>
+    <a class="text-link" href="/camp.html">
+      Read case study →
+    </a>
+  </article>
   <div class="roles">
     {roles.map((role) => (
       <article>
+        <p class="eyebrow">
+          {role.icon === 'presentation' ? 'Student leadership' : 'Industry experience'}
+        </p>
         <div class="role-heading">
           <span class="role-icon">
-            <i data-lucide={role.icon} aria-hidden="true"></i>
+            <Icon name={role.icon} />
           </span>
           <div>
             <h3>{role.title}</h3>

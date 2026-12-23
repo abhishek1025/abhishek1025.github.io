@@ -6,6 +6,10 @@
   "stack": "React · Express · Node.js · MongoDB",
   "links": [
     {
+      "label": "Watch recording ↓",
+      "href": "#recording"
+    },
+    {
       "href": "https://developer-hub.vercel.app/",
       "label": "Live demo ↗"
     },
@@ -15,14 +19,14 @@
     }
   ],
   "flow": [
-    "A developer votes on a post",
-    "MongoDB updates the vote, total and reputation",
-    "A background job refreshes the feed order"
+    "Receive a vote on a question or post.",
+    "Save the vote, totals and points in one transaction.",
+    "Read votes and publication time every minute, then write scores in batches."
   ],
   "sections": [
     {
       "heading": "A feed for Nepali developers",
-      "body": "I built a platform used by 100+ developers to post questions, compare answers and find peers. A daily job imported 300+ listings from external APIs. A feed sorted only by votes favours posts that have already had time to collect them. A strictly chronological feed quickly buries useful discussions."
+      "body": "I built a community site for Nepali developers to ask questions, compare answers and find peers. A daily job imports job listings. Sorting discussions by votes alone favours older posts, while a chronological feed quickly buries useful answers."
     },
     {
       "heading": "Keeping a vote consistent",
@@ -36,5 +40,23 @@
       "heading": "What the reader sees",
       "body": "The vote and reputation belong together immediately. The position in the feed can wait for a refresh. Separating those requirements keeps the ranking calculation out of the voting request, at the cost of a short delay before a post moves."
     }
-  ]
+  ],
+  "preview": {
+    "category": "Developer community",
+    "figure": "Signal relay",
+    "summary": "I built a Q&A feed for Nepali developers. Voting updates reputation immediately, while a scheduled job recalculates the ranking.",
+    "recording": {
+      "file": "developers-hub.webm",
+      "poster": "hub-question-preview.jpg",
+      "caption": "A developer opens a JavaScript question and reads the answer."
+    }
+  },
+  "architecture": {
+    "nodes": [
+      "Express",
+      "MongoDB",
+      "Ranking job"
+    ],
+    "reply": "Serve the updated feed order"
+  }
 }

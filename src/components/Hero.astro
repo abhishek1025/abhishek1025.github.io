@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import Melbourne from './Melbourne.astro';
 ---
 
@@ -14,12 +15,13 @@ import Melbourne from './Melbourne.astro';
       <p class="intro-line">
         <strong>Abhishek Shrestha</strong> <span>·</span> Full-stack developer in Melbourne
       </p>
+      <p class="city-stack">React · TypeScript · Node.js · .NET</p>
       <div class="city-actions">
         <a href="#work" class="button button-lime">
-          Explore my work <i data-lucide="arrow-down" aria-hidden="true"></i>
+          Explore my work <Icon name="arrow-down" />
         </a>
-        <a href="#lab" class="lab-link">
-          Try the lab <i data-lucide="arrow-down-right" aria-hidden="true"></i>
+        <a href="/Abhishek-Shrestha.pdf" download class="lab-link">
+          Résumé <Icon name="download" />
         </a>
       </div>
     </div>
@@ -33,7 +35,10 @@ import Melbourne from './Melbourne.astro';
       <button id="pause-city" hidden aria-pressed="false" aria-label="Pause city animation">
         Ⅱ
       </button>
-      Melbourne, AU <span></span> <time id="mel-time"></time>
+      <b class="location" style="font-weight:inherit">
+        Melbourne, AU
+      </b>{' '}
+      <span></span> <time id="mel-time"></time>
     </div>
   </div>
 </section>

@@ -64,6 +64,9 @@ test('all case study URLs, content, links and return navigation', async ({ page 
     await expect(page).toHaveURL(new RegExp('/' + id + '\\.html$'));
     await expect(page.locator('.case-body section')).toHaveCount(4);
     await expect(page.locator('.case-flow li')).toHaveCount(3);
+    if (!coursework) await expect(page.locator('.diagram svg')).toBeVisible();
+    const image = await page.locator('meta[property="og:image"]').getAttribute('content');
+    expect((await page.request.get(new URL(image!).pathname)).ok()).toBe(true);
     expect(await page.evaluate(() => document.body.scrollWidth <= innerWidth)).toBe(true);
     await page.locator('.back').click();
     await expect(page).toHaveURL(new RegExp('#preview-' + id + '$'));
@@ -164,7 +167,10 @@ test('project disclosures and playable recordings', async ({ page }) => {
   for (const id of ['draw', 'hub']) {
     await page.locator('#title-' + id).click();
     const sheet = page.locator('#sheet-' + id);
-    await sheet.getByRole('button', { name: 'Recording' }).click();
+    await expect(sheet.getByRole('button', { name: 'Recording' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
     const video = sheet.locator('video');
     await expect(video).toBeVisible();
     await video.evaluate(async (el: HTMLVideoElement) => {
@@ -317,17 +323,20 @@ test('architectural project index supports explicit selection, keyboard and inte
   const choice = (id: string) => page.locator('#title-' + id);
   await expect(page.locator('#work .drawing-choice')).toHaveCount(4);
   await expect(page.locator('#work details')).toHaveCount(0);
+  await choice('draw').click();
+  await page.locator('#sheet-draw').getByText('Blueprint').click();
   await page.getByRole('button', { name: 'Redraw' }).click();
   if (info.project.name === 'desktop') {
     await choice('camp').hover();
     await page.waitForTimeout(250);
     await expect(page.locator('#sheet-camp')).toBeHidden();
     await expect(page.locator('#sheet-draw')).toBeVisible();
-    await choice('draw').press('ArrowDown');
+    await choice('draw').press('ArrowUp');
   } else await choice('camp').tap();
   await page.getByRole('button', { name: 'West stairwell' }).click();
   await expect(page.locator('#sheet-camp .plan-tools')).toContainText('Repair needed');
   await choice('hub').click();
+  await page.locator('#sheet-hub').getByText('Blueprint').click();
   await page.getByRole('button', { name: 'Next message', exact: false }).click();
   await expect(page.locator('#sheet-hub .plan-tools')).toContainText('Answer');
   if (info.project.name === 'desktop') {
@@ -341,4 +350,23 @@ test('architectural project index supports explicit selection, keyboard and inte
   await expect(page.locator('#sheet-auth .plan-tools')).toContainText('3/3 open');
   await expect(page.locator('.drawing-sheet:visible')).toHaveCount(1);
   expect(await page.evaluate(() => document.body.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('public résumé, freelance credit and shareable labs', async ({ page }) => {
+  await home(page);
+  await expect(page.locator('.commission')).toContainText('Al Sraiya Security Service');
+  await expect(page.locator('.degree-path li').first()).toContainText('Jun 2027');
+  await expect(page.locator('.degree-path li').first()).toContainText('3.5/4');
+  await expect(page.locator('a[download][href="/Abhishek-Shrestha.pdf"]')).toHaveCount(2);
+  const pdf = await page.request.get('/Abhishek-Shrestha.pdf');
+  expect((await pdf.body()).subarray(0, 4).toString()).toBe('%PDF');
+  for (const id of ['draw', 'camp', 'movies', 'auth', 'debug']) {
+    await page.goto('/lab/' + id + '.html');
+    await expect(page.locator('#lab-' + id)).toBeVisible();
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      'href',
+      'https://abhishek1025.github.io/lab/' + id + '.html',
+    );
+    expect(await page.evaluate(() => document.body.scrollWidth <= innerWidth)).toBe(true);
+  }
 });

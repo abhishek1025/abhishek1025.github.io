@@ -424,3 +424,35 @@
     grid-column: auto;
   }
 }
+.drawing-sheet .case-links {
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+.drawing-sheet .case-links a:first-child {
+  min-height: 44px;
+}
+.sheet-source {
+  width: auto;
+}
+.sheet-category,
+.sheet-stack,
+.sheet-bar,
+.plan-tools,
+.recording-view small {
+  font-size: 0.82rem;
+}
+@media (max-width: 480px) {
+  .sheet-bar {
+    flex-wrap: wrap;
+    gap: 0 10px;
+  }
+  .sheet-modes {
+    gap: 10px;
+  }
+  .drawing-sheet .case-links {
+    gap: 0 12px;
+  }
+  .drawing-sheet .case-links a {
+    font-size: 0.85rem;
+  }
+}

@@ -3,6 +3,7 @@ import Elevation from '../components/Elevation';
 import { getCollection } from 'astro:content';
 import type { InferGetStaticPropsType } from 'astro';
 import Site from '../layouts/Site.astro';
+import SystemDiagram from '../components/SystemDiagram.astro';
 import CaseVisual from '../components/CaseVisual.astro';
 
 export async function getStaticPaths() {
@@ -41,8 +42,21 @@ const number = (n: number) => String(n).padStart(2, '0');
       </div>
       <p class="lede">{data.description}</p>
       <p class="stack">{data.stack}</p>
+      {data.preview?.recording && (
+        <p class="service-note">
+          The live service can take a moment to start. Watch the local recording below if it’s
+          unavailable.
+        </p>
+      )}
       {data.links.map(({ href, label }) => (
-        <a class={href.startsWith('/') ? 'button button-lime' : 'text-link'} href={href}>
+        <a
+          class={
+            href.startsWith('#') || (!data.preview?.recording && href.startsWith('/'))
+              ? 'button button-lime'
+              : 'text-link'
+          }
+          href={href}
+        >
           {label}
         </a>
       ))}
@@ -50,12 +64,13 @@ const number = (n: number) => String(n).padStart(2, '0');
   </div>
   <div class="case-body wrap">
     <aside aria-label="Project walkthrough">
-      <CaseVisual id={id} />
-      <ol class="case-flow">
+      <CaseVisual id={id} recording={data.preview?.recording} />
+      {data.architecture && <SystemDiagram {...data.architecture} />}
+      <ol class:list={['case-flow', { 'system-flow': data.architecture }]}>
         {data.flow.map((step, i) => (
           <li>
             <span>{number(i + 1)}</span>
-            {step}
+            <div>{step}</div>
           </li>
         ))}
       </ol>

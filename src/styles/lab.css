@@ -1,6 +1,6 @@
 #lab {
   padding-block: 32px 54px;
-  scroll-margin-top: -32px;
+  scroll-margin-top: 0;
   --lime: var(--accent);
 }
 #lab [hidden] {
@@ -296,7 +296,7 @@
 }
 @media (max-width: 760px) {
   #lab {
-    scroll-margin-top: -16px;
+    scroll-margin-top: 0;
   }
   #lab #grants svg {
     width: 20px;

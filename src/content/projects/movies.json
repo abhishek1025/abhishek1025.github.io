@@ -32,5 +32,9 @@
       "heading": "An inspectable example",
       "body": "The lab uses a small hand-labelled film catalogue. Each matching genre adds one point, so you can trace exactly why a title moved. The coursework results above come from the ratings experiment, separate from this demonstration."
     }
-  ]
+  ],
+  "course": {
+    "category": "Recommender systems · Semester 3",
+    "summary": "Across 10 test viewers, personalised rankings scored 0.384 against 0.041 for a movie-average baseline on NDCG@20."
+  }
 }

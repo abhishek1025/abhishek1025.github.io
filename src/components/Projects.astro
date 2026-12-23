@@ -1,37 +1,18 @@
 ---
-import { getEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
 import Elevation from './Elevation';
 import ProjectIndex from './ProjectIndex';
 import '../styles/projects.css';
 
-const summaries = {
-  draw: [
-    'Collaborative whiteboard',
-    'Sketch together in real time and undo your own edits without removing someone else’s work.',
-  ],
-  camp: [
-    'Field inspections · Qatar',
-    'Track an inspection from the first photo through repairs and final sign-off, even if a connection drops.',
-  ],
-  hub: [
-    'Developer community',
-    'A place for Nepali developers to ask questions, vote on answers and find jobs.',
-  ],
-  auth: [
-    'API permissions',
-    'Grant access to individual actions, so someone who can read a record can’t necessarily change it.',
-  ],
-};
-const projects = await Promise.all(
-  Object.entries(summaries).map(async ([id, [category, summary]]) => {
-    const project = await getEntry('projects', id);
-    if (!project) throw Error('Missing project ' + id);
-    const { title, stack, links } = project.data;
+const projects = (await getCollection('projects'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .flatMap(({ id, data }) => {
+    const { title, preview, stack, links } = data;
+    if (!preview) return [];
     const source = links.find((link) => link.href.startsWith('https://github.com/'))?.href;
     const live = links.find((link) => link.href.startsWith('https://') && link.href !== source)?.href;
-    return { id, title, category, summary, stack, source, live };
-  }),
-);
+    return [{ id, title, ...preview, stack, source, live }];
+  });
 ---
 
 <section class="work-section wrap" id="work" aria-labelledby="work-title">
@@ -52,7 +33,7 @@ const projects = await Promise.all(
       GitHub ↗
     </a>
   </div>
-  <ProjectIndex client:load projects={projects} />
+  <ProjectIndex client:idle projects={projects} />
   <noscript>
     {projects.map((project) => (
       <p>

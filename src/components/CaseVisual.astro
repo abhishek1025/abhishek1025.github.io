@@ -1,8 +1,9 @@
 ---
 interface Props {
   id: string;
+  recording?: { file: string; poster: string; caption: string };
 }
-const { id } = Astro.props;
+const { id, recording } = Astro.props;
 ---
 
 {id === 'camp' && (
@@ -45,37 +46,23 @@ const { id } = Astro.props;
     </figure>
   </>
 )}
-{id === 'draw' && (
-  <>
-    <figure class="collaboration-preview">
-      <video
-        controls
-        playsinline
-        preload="none"
-        poster="/assets/draw-together.jpg"
-        src="/assets/draw-together-demo.mp4"
-        aria-label="Two guests editing the same board"
-      ></video>
-
-      <figcaption>Two guests editing the same board</figcaption>
-    </figure>
-  </>
-)}
-{id === 'hub' && (
-  <>
-    <figure class="collaboration-preview">
-      <video
-        controls
-        playsinline
-        preload="none"
-        poster="/assets/hub-question-preview.jpg"
-        src="/assets/developers-hub.webm"
-        aria-label="Opening a JavaScript question and reading its answer"
-      ></video>
-
-      <figcaption>Opening a JavaScript question and reading its answer</figcaption>
-    </figure>
-  </>
+{recording && (
+  <figure id="recording" class="collaboration-preview">
+    <video
+      controls
+      playsinline
+      preload="none"
+      poster={'/assets/' + recording.poster}
+      src={'/assets/' + recording.file}
+      aria-label={recording.caption}
+    ></video>
+    <figcaption>
+      {recording.caption}{' '}
+      <a href={'/assets/' + recording.file} download>
+        Download recording ↓
+      </a>
+    </figcaption>
+  </figure>
 )}
 {id === 'auth' && (
   <>

@@ -9,24 +9,19 @@ type Project = {
   stack: string;
   source?: string;
   live?: string;
-};
-const recordings: Record<string, string[]> = {
-  draw: ['draw-together-demo.mp4', 'draw-together.jpg', 'Two guests editing the same board'],
-  hub: [
-    'developers-hub.webm',
-    'hub-question-preview.jpg',
-    'Opening a JavaScript question and reading its answer',
-  ],
+  figure: string;
+  recording?: { file: string; poster: string; caption: string };
 };
 const number = (index: number) => String(index + 1).padStart(2, '0');
 
 export default function ProjectIndex({ projects }: { projects: Project[] }) {
   const root = useRef<HTMLDivElement>(null);
   const [selected, select] = useState(0);
-  const [recording, showRecording] = useState(false);
+  const [recording, showRecording] = useState(true);
+  const [failed, setFailed] = useState<string>();
   const [seen, enter] = useState(false);
   function follow(i: number) {
-    if (i !== selected) showRecording(false);
+    if (i !== selected) showRecording(true);
     select(i);
     const target = document.getElementById('preview-' + projects[i].id)!;
     history.replaceState(history.state, '', '#' + target.id);
@@ -46,7 +41,7 @@ export default function ProjectIndex({ projects }: { projects: Project[] }) {
       const index = projects.findIndex((p) => location.hash === '#preview-' + p.id);
       if (index < 0) return;
       select(index);
-      showRecording(false);
+      showRecording(true);
       requestAnimationFrame(() =>
         (matchMedia('(max-width:760px)').matches
           ? document.getElementById(location.hash.slice(1))
@@ -65,7 +60,7 @@ export default function ProjectIndex({ projects }: { projects: Project[] }) {
     <div ref={root} className={'drawing-index' + (seen ? ' in-view' : '')}>
       {projects.map((p, i) => {
         const open = selected === i;
-        const movie = recordings[p.id];
+        const movie = p.recording;
         const watching = recording && open;
         return (
           <article key={p.id} className="drawing-entry" id={'preview-' + p.id}>
@@ -108,14 +103,20 @@ export default function ProjectIndex({ projects }: { projects: Project[] }) {
             >
               <div className="sheet-bar">
                 <span>
-                  FIG. {number(i)} / {['Studio', 'Site plan', 'Signal relay', 'Access plan'][i]}
+                  FIG. {number(i)} / {watching && movie ? 'Demo' : p.figure}
                 </span>
                 {movie && (
                   <div className="sheet-modes">
                     <button aria-pressed={!watching} onClick={() => showRecording(false)}>
                       Blueprint
                     </button>
-                    <button aria-pressed={watching} onClick={() => showRecording(true)}>
+                    <button
+                      aria-pressed={watching}
+                      onClick={() => {
+                        setFailed(undefined);
+                        showRecording(true);
+                      }}
+                    >
                       Recording
                     </button>
                   </div>
@@ -126,20 +127,36 @@ export default function ProjectIndex({ projects }: { projects: Project[] }) {
                   <video
                     controls
                     playsInline
-                    preload="metadata"
-                    poster={'/assets/' + movie[1]}
-                    src={'/assets/' + movie[0]}
-                    aria-label={movie[2]}
+                    preload="none"
+                    onError={() => {
+                      setFailed(p.id);
+                      showRecording(false);
+                    }}
+                    poster={'/assets/' + movie.poster}
+                    src={'/assets/' + movie.file}
+                    aria-label={movie.caption}
                   />
-                  <small>{movie[2]}</small>
+                  <small>{movie.caption}</small>
                 </div>
               ) : (
                 <Blueprint id={p.id} />
               )}
               <p className="sheet-summary">{p.summary}</p>
+              {p.live && (
+                <p className="sheet-stack">
+                  {' '}
+                  {failed === p.id ? (
+                    <span role="status">
+                      Recording unavailable. Explore the blueprint or read the case study.
+                    </span>
+                  ) : (
+                    'The live service may take a moment to start.'
+                  )}
+                </p>
+              )}
               <p className="sheet-stack">{p.stack}</p>
               <div className="case-links">
-                <a href={p.id + '.html'}>View project →</a>
+                <a href={p.id + '.html'}>Read case study →</a>
                 <a
                   href={p.live ?? '#lab-' + p.id}
                   target={p.live ? '_blank' : undefined}
@@ -156,17 +173,7 @@ export default function ProjectIndex({ projects }: { projects: Project[] }) {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <svg
-                      viewBox="0 0 24 24"
-                      width="20"
-                      height="20"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.6"
-                      aria-hidden="true"
-                    >
-                      <path d="M9 22v-4a3 3 0 0 1 .8-2.1C5 15.5 3 13.5 3 9.8c0-1.4.5-2.7 1.4-3.7C4 5 4 3.6 4.6 2.3c1.5 0 3.2.9 4.1 1.6a14 14 0 0 1 6.6 0c1-.7 2.6-1.6 4.1-1.6.6 1.3.6 2.7.2 3.8A5.4 5.4 0 0 1 21 10c0 3.6-2 5.5-6.8 5.9A3 3 0 0 1 15 18v4M9 19c-5 1.8-4-3-7-3" />
-                    </svg>
+                    Source ↗
                   </a>
                 )}
               </div>

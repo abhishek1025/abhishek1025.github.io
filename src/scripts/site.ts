@@ -37,8 +37,6 @@
   window.addEventListener('scroll', updateProgress, { passive: true });
   new ResizeObserver(updateProgress).observe(document.body);
   updateProgress();
-
-  (window as Window & { lucide?: { createIcons(): void } }).lucide?.createIcons();
 })();
 
 // Each architectural study is inked once. With JS disabled the original SVG stays visible.

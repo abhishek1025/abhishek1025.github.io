@@ -1,0 +1,49 @@
+---
+import Site from '../../layouts/Site.astro';
+import Bench from '../../components/lab/Bench';
+import { rooms } from '../../data/rooms';
+import type { InferGetStaticPropsType } from 'astro';
+export function getStaticPaths() {
+  return rooms.map(([room], selected) => ({ params: { room }, props: { selected } }));
+}
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { selected } = Astro.props;
+const [id, name, action, description] = rooms[selected];
+---
+
+<Site
+  project={'lab/' + id}
+  title={name + ' | Engineering Lab · Abhishek Shrestha'}
+  description={description}
+>
+  <section class="lab" id="lab">
+    <div class="wrap">
+      <p class="eyebrow">
+        Engineering lab / 0{selected + 1} · {name}
+      </p>
+      <h1>{action}</h1>
+      <div class="lab-workspace">
+        <Bench client:load selected={selected} />
+        <div class="room-links">
+          <a href="/#lab">← All rooms</a>
+          {id !== 'debug' && <a href={'/' + id + '.html'}>Read case study →</a>}
+          <a href={'/lab/' + rooms[(selected + 1) % rooms.length][0] + '.html'}>Next room →</a>
+        </div>
+        <p>{description}</p>
+      </div>
+    </div>
+  </section>
+</Site>
+<style>
+  #lab {
+    padding-block: clamp(24px, 5vw, 64px);
+  }
+  h1 {
+    font: 400 clamp(2.4rem, 6vw, 5rem)/1.1 var(--display);
+    margin: 14px 0 28px;
+  }
+  .lab-workspace > p {
+    max-width: 68ch;
+    line-height: 1.6;
+  }
+</style>
